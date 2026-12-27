@@ -1,0 +1,33 @@
+title: Wevtutil Log Clear or Disable
+id: 3d6c8b0e-5a7f-4c9d-8e1f-3a4b5c6d7e85
+status: experimental
+description: Detects wevtutil clearing or disabling Windows event logs.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\wevtutil.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - ' cl '
+      - ' sl '
+      - ' clear-log'
+      - ' set-log'
+      - ' cl '
+  selection_logs:
+    CommandLine|contains:
+      - 'Security'
+      - 'System'
+      - 'Application'
+  condition: selection_img and selection_cmd and selection_logs
+level: high
+falsepositives:
+  - Authorised administrative log maintenance (verify change ticket)

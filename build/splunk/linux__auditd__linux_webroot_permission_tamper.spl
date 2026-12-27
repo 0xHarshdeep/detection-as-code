@@ -1,0 +1,1 @@
+type="EXECVE" comm="chmod" a1 IN ("*-R*", "*777*") a2 IN ("*/var/www*", "*/srv*") OR a3 IN ("*/var/www*", "*/srv*")

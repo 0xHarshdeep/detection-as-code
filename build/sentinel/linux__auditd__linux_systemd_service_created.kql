@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "tee", "cp", "mv")) and (a1 contains "/etc/systemd/system/" or a2 contains "/etc/systemd/system/")

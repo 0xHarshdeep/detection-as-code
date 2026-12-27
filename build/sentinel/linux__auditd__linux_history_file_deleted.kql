@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and comm =~ "rm" and ((a1 contains ".bash_history" or a1 contains ".zsh_history") or (a2 contains ".bash_history" or a2 contains ".zsh_history"))

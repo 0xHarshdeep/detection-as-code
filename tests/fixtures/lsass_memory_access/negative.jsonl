@@ -1,0 +1,2 @@
+{"EventID": 10, "TargetImage": "C:\\Windows\\System32\\lsass.exe", "SourceImage": "C:\\Windows\\System32\\svchost.exe", "GrantedAccess": "0x1000"}
+{"EventID": 10, "TargetImage": "C:\\Windows\\System32\\notepad.exe", "SourceImage": "C:\\Temp\\dump.exe", "GrantedAccess": "0x1010"}

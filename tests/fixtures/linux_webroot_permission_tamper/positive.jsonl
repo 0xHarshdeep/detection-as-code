@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "chmod", "a0": "chmod", "a1": "-R", "a2": "777", "a3": "/var/www/html", "key": "exec"}

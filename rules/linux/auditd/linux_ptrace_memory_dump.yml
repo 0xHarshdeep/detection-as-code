@@ -1,0 +1,31 @@
+title: Ptrace Process Memory Dump
+id: 1e7c3a9f-2b4d-4e6c-9f8a-0b1c2d3e4f31
+status: experimental
+description: Detects debugger tools attaching to a process to read its memory.
+references:
+  - https://attack.mitre.org/techniques/T1055/008/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.privilege-escalation
+  - attack.t1055.008
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'gdb'
+      - 'gcore'
+      - 'strace'
+  selection_arg:
+    a1|contains:
+      - '-p'
+      - '--pid'
+      - 'attach'
+  condition: selection_type and selection_cmd and selection_arg
+level: medium
+falsepositives:
+  - Developers and SREs debugging processes

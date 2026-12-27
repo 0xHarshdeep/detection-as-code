@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\reg.exe" and (TargetProcessCommandLine contains " add " and TargetProcessCommandLine contains "\\CurrentVersion\\Run")

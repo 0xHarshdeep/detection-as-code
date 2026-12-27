@@ -1,0 +1,33 @@
+title: Authorized Keys Injected
+id: 6f2d8b4a-7c9e-4f1d-8a3b-5c6d7e8f9a86
+status: experimental
+description: Detects writes to SSH authorized_keys files, a common persistence method.
+references:
+  - https://attack.mitre.org/techniques/T1098/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_write:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'tee'
+      - 'cp'
+      - 'mv'
+      - 'cat'
+  selection_target_a1:
+    a1|contains: 'authorized_keys'
+  selection_target_a2:
+    a2|contains: 'authorized_keys'
+  condition: selection_type and selection_write and (selection_target_a1 or selection_target_a2)
+level: high
+falsepositives:
+  - Configuration management pushing SSH keys

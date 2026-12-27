@@ -1,0 +1,2 @@
+ZeekDns_CL
+| where query endswith ".zip" or query endswith ".top" or query endswith ".xyz" or query endswith ".click" or query endswith ".tk" or query endswith ".gq" or query endswith ".cf" or query endswith ".ml" or query endswith ".work" or query endswith ".country"

@@ -1,0 +1,1 @@
+any where type:"EXECVE" and ((comm:"crontab" and (a1 like~ ("*-e*", "*-r*"))) or a1:"*/etc/cron*" or a2:"*/etc/cron*")

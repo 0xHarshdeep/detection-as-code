@@ -1,0 +1,1 @@
+any where qtype_name:"TXT" and (not (query like~ ("*._domainkey.*", "*_dmarc.*", "*_spf.*")))

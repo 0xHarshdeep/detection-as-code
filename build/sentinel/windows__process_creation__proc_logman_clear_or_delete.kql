@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\logman.exe" and (TargetProcessCommandLine contains " delete " or TargetProcessCommandLine contains " stop " or TargetProcessCommandLine contains " -delete" or TargetProcessCommandLine contains " -stop")

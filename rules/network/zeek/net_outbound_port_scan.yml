@@ -1,0 +1,36 @@
+title: Zeek Connection Scan Many Ports
+id: 1c7a3e9b-2d4f-4b6a-8c8d-0f1a2b3c4d56
+status: experimental
+description: Placeholder single-event trigger for firewall or Zeek connection scanning; deploy with a threshold (>=20 destinations or ports in 60 seconds) in the SIEM.
+references:
+  - https://attack.mitre.org/techniques/T1046/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection:
+    conn_state: 'S0'
+    id.resp_p:
+      - 22
+      - 23
+      - 25
+      - 53
+      - 139
+      - 445
+      - 1433
+      - 3306
+      - 3389
+  filter_internal:
+    id.resp_h|startswith:
+      - '10.'
+      - '192.168.'
+      - '172.16.'
+  condition: selection and not filter_internal
+level: low
+falsepositives:
+  - Vulnerability scanners and monitoring probes

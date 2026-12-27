@@ -1,0 +1,1 @@
+Image IN ("*\\msiexec.exe", "*\\msiexec") CommandLine IN ("*http://*", "*https://*", "*\\*") CommandLine IN ("*/i *", "*/package *", "*/q *")

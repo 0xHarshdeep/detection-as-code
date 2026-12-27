@@ -1,0 +1,1 @@
+any where user_agent like~ ("*PowerShell*", "*WindowsPowerShell*", "*curl/*", "*Wget/*", "*python-requests*", "*Python-urllib*", "*Go-http-client*", "*Microsoft BITS*")

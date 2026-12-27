@@ -1,0 +1,31 @@
+title: Zeek DNS Rare TLD Lookup
+id: 8f4d0b6e-9a1c-4e3d-8f5a-7c8d9e0f1a23
+status: experimental
+description: Detects DNS queries for domains ending in TLDs rarely used in enterprise traffic.
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection:
+    query|endswith:
+      - '.zip'
+      - '.top'
+      - '.xyz'
+      - '.click'
+      - '.tk'
+      - '.gq'
+      - '.cf'
+      - '.ml'
+      - '.work'
+      - '.country'
+  condition: selection
+level: low
+falsepositives:
+  - Marketing domains and mobile app links using cheap TLDs

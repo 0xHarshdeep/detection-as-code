@@ -1,0 +1,23 @@
+title: Zeek Connection Large ICMP Payload
+id: 3e9c5a1d-4f6b-4d8c-8e0f-2b3c4d5e6f78
+status: experimental
+description: Detects oversized ICMP packets in Zeek connection records, consistent with ICMP tunnelling.
+references:
+  - https://attack.mitre.org/techniques/T1048/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection_proto:
+    proto: 'icmp'
+  selection_size:
+    orig_bytes|gt: 1000
+  condition: selection_proto and selection_size
+level: low
+falsepositives:
+  - Large ping diagnostics every network engineer has run

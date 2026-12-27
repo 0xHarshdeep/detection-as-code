@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("gdb", "gcore", "strace") a1 IN ("*-p*", "*--pid*", "*attach*")

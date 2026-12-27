@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe query EvilSvc", "User": "CORP\\admin"}

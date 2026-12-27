@@ -1,0 +1,2 @@
+imRegistry
+| where RegistryKey endswith "\\CurrentVersion\\Run*" or RegistryKey endswith "\\CurrentVersion\\RunOnce*" or RegistryKey endswith "\\CurrentVersion\\RunServices*"

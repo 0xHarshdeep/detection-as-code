@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and ((comm =~ "auditctl" and (a1 contains "-D" or a1 contains "-e")) or ((comm in~ ("rm", "truncate", "shred")) and (a1 contains "audit.log" or a2 contains "audit.log")))

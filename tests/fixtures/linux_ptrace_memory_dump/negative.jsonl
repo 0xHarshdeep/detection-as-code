@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "gdb", "a0": "gdb", "a1": "/tmp/app", "a2": "-batch", "key": "exec"}

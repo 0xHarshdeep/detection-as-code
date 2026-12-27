@@ -1,0 +1,1 @@
+any where type:"EXECVE" and comm:"chmod" and (a1 like~ ("*-R*", "*777*")) and ((a2 like~ ("*/var/www*", "*/srv*")) or (a3 like~ ("*/var/www*", "*/srv*")))

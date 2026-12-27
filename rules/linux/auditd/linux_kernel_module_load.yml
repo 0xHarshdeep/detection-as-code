@@ -1,0 +1,25 @@
+title: Kernel Module Load
+id: 0d6b2f8e-1a3c-4d5b-8e7f-9a0b1c2d3e20
+status: experimental
+description: Detects loading a kernel module with insmod or modprobe, a rootkit persistence step.
+references:
+  - https://attack.mitre.org/techniques/T1547/006/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1547.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'insmod'
+      - 'modprobe'
+  condition: selection_type and selection_cmd
+level: high
+falsepositives:
+  - Kernel package updates and driver installation

@@ -1,0 +1,2 @@
+ZeekDns_CL
+| where qtype_name =~ "TXT" and (not((query contains "._domainkey." or query contains "_dmarc." or query contains "_spf.")))

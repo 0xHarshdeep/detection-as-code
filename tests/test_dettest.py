@@ -72,9 +72,9 @@ def test_nested_selection_lists():
 
 
 def test_unsupported_features_raise():
-    r = rule({"sel": {"CommandLine|re": "foo"}, "condition": "sel"})
+    r = rule({"sel": {"CommandLine|cidr": "10.0.0.0/8"}, "condition": "sel"})
     with pytest.raises(UnsupportedFeature):
-        match_event(r, {"CommandLine": "foo"})
+        match_event(r, {"CommandLine": "10.0.0.1"})
     r = rule({"sel": {"x": 1}, "condition": "sel | count() > 3"})
     with pytest.raises(UnsupportedFeature):
         match_event(r, {"x": 1})
@@ -119,5 +119,21 @@ def test_cli_passes_on_repo_and_fails_on_missing_fixture(tmp_path):
         check=False,
     )
     assert result.returncode == 1
-    assert "missing fixture" in result.stdout
-    assert "orphan" in result.stdout
+    assert "MISSING FIXTURE" in result.stdout
+    assert "orphan.yml" in result.stdout
+    assert "/fixtures/orphan/positive.jsonl" in result.stdout
+
+
+def test_regex_comparison_and_case_modifiers():
+    r = rule({"sel": {"query|re": r"^[a-z0-9]{20,}\."}, "condition": "sel"})
+    assert match_event(r, {"query": "abcdefghij0123456789.evil.example"})
+    assert not match_event(r, {"query": "www.example.com"})
+    r = rule({"sel": {"query|re|i": r"^TUNNEL"}, "condition": "sel"})
+    assert match_event(r, {"query": "tunnel.evil.example"})
+    r = rule({"sel": {"orig_bytes|gt": 1000}, "condition": "sel"})
+    assert match_event(r, {"orig_bytes": 1400})
+    assert not match_event(r, {"orig_bytes": 64})
+    assert not match_event(r, {"orig_bytes": "n/a"})
+    r = rule({"sel": {"len|gte": 10}, "condition": "sel"})
+    assert match_event(r, {"len": 10})
+    assert not match_event(r, {"len": 9})

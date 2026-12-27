@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "gdb", "a0": "gdb", "a1": "-p", "a2": "1234", "key": "exec"}

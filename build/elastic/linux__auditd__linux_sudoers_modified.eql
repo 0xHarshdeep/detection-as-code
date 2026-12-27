@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm:"visudo" or ((comm like~ ("bash", "sh")) and (a2 like~ ("*> /etc/sudoers*", "*>> /etc/sudoers*", "*>/etc/sudoers*", "*>>/etc/sudoers*"))) or (comm:"tee" and a1:"*/etc/sudoers*") or (comm:"tee" and a2:"*/etc/sudoers*"))

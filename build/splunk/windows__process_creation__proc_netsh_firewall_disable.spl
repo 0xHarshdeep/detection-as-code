@@ -1,0 +1,1 @@
+Image="*\\netsh.exe" (CommandLine="*advfirewall*" CommandLine="*state off*") OR (CommandLine="*advfirewall*" CommandLine="*opcode=set*" CommandLine="*enable=no*")

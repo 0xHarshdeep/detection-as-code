@@ -1,0 +1,1 @@
+any where process.executable:"*\\wevtutil.exe" and (process.command_line like~ ("* cl *", "* sl *", "* clear-log*", "* set-log*", "* cl *")) and (process.command_line like~ ("*Security*", "*System*", "*Application*"))

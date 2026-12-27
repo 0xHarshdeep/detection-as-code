@@ -1,0 +1,30 @@
+title: Netsh Firewall Disabled
+id: 2c5b7a9d-4f6e-4b8c-9d0e-2f3a4b5c6d74
+status: experimental
+description: Detects netsh advfirewall commands disabling the Windows host firewall.
+references:
+  - https://attack.mitre.org/techniques/T1686/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1686.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\netsh.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - 'advfirewall'
+      - 'state off'
+  selection_rule:
+    CommandLine|contains|all:
+      - 'advfirewall'
+      - 'opcode=set'
+      - 'enable=no'
+  condition: selection_img and (selection_cmd or selection_rule)
+level: high
+falsepositives:
+  - Rare troubleshooting scripts or third-party firewall tools

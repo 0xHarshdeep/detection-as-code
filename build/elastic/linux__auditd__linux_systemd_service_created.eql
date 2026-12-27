@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "tee", "cp", "mv")) and (a1:"*/etc/systemd/system/*" or a2:"*/etc/systemd/system/*")

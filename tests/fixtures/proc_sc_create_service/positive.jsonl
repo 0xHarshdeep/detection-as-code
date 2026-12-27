@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\sc.exe", "CommandLine": "sc.exe create EvilSvc binPath= C:\\Temp\\evil.exe start= auto", "User": "CORP\\jdoe"}

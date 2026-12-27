@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessName endswith "\\msiexec.exe" or TargetProcessName endswith "\\msiexec") and (TargetProcessCommandLine contains "http://" or TargetProcessCommandLine contains "https://" or TargetProcessCommandLine contains "\\") and (TargetProcessCommandLine contains "/i " or TargetProcessCommandLine contains "/package " or TargetProcessCommandLine contains "/q ")

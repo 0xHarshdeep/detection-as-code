@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "dash")) and (a2 contains "curl " or a2 contains "wget ") and (a2 contains "| sh" or a2 contains "| bash" or a2 contains "|sh" or a2 contains "|bash")

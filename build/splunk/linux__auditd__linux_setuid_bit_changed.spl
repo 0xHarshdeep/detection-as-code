@@ -1,0 +1,1 @@
+type="EXECVE" comm="chmod" a1 IN ("*u+s*", "*4755*", "*6755*")

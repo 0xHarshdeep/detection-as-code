@@ -1,0 +1,38 @@
+title: Sudoers Modified
+id: 5e1c7a3f-6b8d-4e0c-9f2a-4b5c6d7e8f75
+status: experimental
+description: Detects visudo or shell/file writes touching /etc/sudoers or /etc/sudoers.d.
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_visudo:
+    comm: 'visudo'
+  selection_shell_write:
+    comm:
+      - 'bash'
+      - 'sh'
+    a2|contains:
+      - '> /etc/sudoers'
+      - '>> /etc/sudoers'
+      - '>/etc/sudoers'
+      - '>>/etc/sudoers'
+  selection_tee:
+    comm: 'tee'
+    a1|contains: '/etc/sudoers'
+  selection_tee_a2:
+    comm: 'tee'
+    a2|contains: '/etc/sudoers'
+  condition: selection_type and (selection_visudo or selection_shell_write or selection_tee or selection_tee_a2)
+level: high
+falsepositives:
+  - Provisioning tools updating sudo privileges (restrict to automation accounts)

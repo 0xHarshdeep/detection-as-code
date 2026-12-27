@@ -1,0 +1,25 @@
+title: Zeek Self Signed TLS Certificate
+id: 2d8b4f0c-3e5a-4c7b-9d9e-1a2b3c4d5e67
+status: experimental
+description: Detects TLS sessions presenting self-signed or unvalidated certificates to external hosts.
+references:
+  - https://attack.mitre.org/techniques/T1573/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1573.002
+logsource:
+  product: zeek
+  service: ssl
+detection:
+  selection:
+    validation_status: 'self signed certificate'
+  selection_issuer:
+    issuer|endswith:
+      - 'CN=selfsigned'
+      - 'CN=SelfSigned'
+  condition: selection or selection_issuer
+level: low
+falsepositives:
+  - Internal services, dev/test endpoints and appliances with self-signed certs

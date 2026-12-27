@@ -8,8 +8,6 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES_DIR = ROOT / "rules"
 FIXTURES_DIR = ROOT / "tests" / "fixtures"
 
-# Week 1 has no offline rule evaluator yet (dettest lands in Week 2). These checks
-# assert metadata, fixture presence and the converted-artifact contract only.
 REQUIRED_FIELDS = {
     "title",
     "id",
@@ -29,8 +27,8 @@ def rule_paths():
     return sorted(RULES_DIR.rglob("*.yml"))
 
 
-def test_week1_rule_count_is_15():
-    assert len(rule_paths()) == 15
+def test_rule_count_meets_stage_target():
+    assert len(rule_paths()) >= 40, "Week 2 target is at least 40 rules"
 
 
 def test_rules_have_required_metadata():
@@ -46,8 +44,10 @@ def test_rules_have_required_metadata():
 
 
 def test_every_rule_has_positive_and_negative_fixture():
+    rule_stems = {path.stem for path in rule_paths()}
     for path in rule_paths():
         fixture_dir = FIXTURES_DIR / path.stem
+        contents = {}
         for name in ("positive.jsonl", "negative.jsonl"):
             fixture = fixture_dir / name
             assert fixture.is_file(), f"missing fixture: {fixture.relative_to(ROOT)}"
@@ -55,14 +55,21 @@ def test_every_rule_has_positive_and_negative_fixture():
             assert lines, f"empty fixture: {fixture.relative_to(ROOT)}"
             for line in lines:
                 assert isinstance(json.loads(line), dict)
+            contents[name] = lines
+        assert contents["positive.jsonl"] != contents["negative.jsonl"], (
+            f"positive and negative fixtures are identical: {fixture_dir.relative_to(ROOT)}"
+        )
+    fixture_dirs = {p.name for p in FIXTURES_DIR.iterdir() if p.is_dir()}
+    assert fixture_dirs <= rule_stems, f"orphan fixture dirs: {sorted(fixture_dirs - rule_stems)}"
 
 
 def test_convert_script_produces_nonempty_three_targets():
+    expected = len(rule_paths())
     result = subprocess.run(
         ["bash", "scripts/convert.sh"], cwd=ROOT, capture_output=True, text=True, check=False
     )
     assert result.returncode == 0, result.stderr
     for target in ("splunk", "sentinel", "elastic"):
         files = sorted((ROOT / "build" / target).glob("*"))
-        assert len(files) == 15, f"{target}: expected 15 files, got {len(files)}"
+        assert len(files) == expected, f"{target}: expected {expected} files, got {len(files)}"
         assert all(f.stat().st_size > 0 for f in files), f"{target}: empty output"

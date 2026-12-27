@@ -1,0 +1,1 @@
+type="EXECVE" comm="visudo" OR (comm IN ("bash", "sh") a2 IN ("*> /etc/sudoers*", "*>> /etc/sudoers*", "*>/etc/sudoers*", "*>>/etc/sudoers*")) OR (comm="tee" a1="*/etc/sudoers*") OR (comm="tee" a2="*/etc/sudoers*")

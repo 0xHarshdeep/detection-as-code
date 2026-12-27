@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "dash")) and (a2 like~ ("*base64 -d*", "*base64 --decode*")) and (a2 like~ ("*| sh*", "*| bash*", "*|sh*", "*|bash*"))

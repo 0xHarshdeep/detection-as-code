@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("gdb", "gcore", "strace")) and (a1 like~ ("*-p*", "*--pid*", "*attach*"))

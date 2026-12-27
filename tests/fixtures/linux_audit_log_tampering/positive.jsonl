@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "auditctl", "a0": "auditctl", "a1": "-e", "a2": "0", "key": "audit"}

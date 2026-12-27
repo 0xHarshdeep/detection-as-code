@@ -1,0 +1,6 @@
+qtype_name="A"
+| rex field=query "(?<queryMatch>^([A-Za-z0-9_-]{30,}\\.){2,}[A-Za-z0-9_-]+\\.)"
+| eval queryCondition=if(isnotnull(queryMatch), "true", "false")
+| rex field=query "(?<queryMatch2>[A-Za-z0-9_-]{50,}\\.)"
+| eval queryCondition2=if(isnotnull(queryMatch2), "true", "false")
+| search queryCondition="true" OR queryCondition2="true"

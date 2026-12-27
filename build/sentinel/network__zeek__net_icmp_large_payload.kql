@@ -1,0 +1,2 @@
+ZeekConn_CL
+| where proto =~ "icmp" and orig_bytes > 1000

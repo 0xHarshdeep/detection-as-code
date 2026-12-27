@@ -1,0 +1,1 @@
+any where process.executable:"*\\netsh.exe" and ((process.command_line:"*advfirewall*" and process.command_line:"*state off*") or (process.command_line:"*advfirewall*" and process.command_line:"*opcode=set*" and process.command_line:"*enable=no*"))

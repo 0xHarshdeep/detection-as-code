@@ -1,0 +1,35 @@
+title: Webroot Permission Tamper
+id: 2f8d4b0a-3c5e-4f7d-8a9b-1c2d3e4f5a42
+status: experimental
+description: Detects recursive world-writable chmod on web root or service directories.
+references:
+  - https://attack.mitre.org/techniques/T1222/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1222.002
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm: 'chmod'
+  selection_mode:
+    a1|contains:
+      - '-R'
+      - '777'
+  selection_target_a2:
+    a2|contains:
+      - '/var/www'
+      - '/srv'
+  selection_target_a3:
+    a3|contains:
+      - '/var/www'
+      - '/srv'
+  condition: selection_type and selection_cmd and selection_mode and (selection_target_a2 or selection_target_a3)
+level: low
+falsepositives:
+  - Misconfigured deployment scripts

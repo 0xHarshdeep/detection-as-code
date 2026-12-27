@@ -1,0 +1,27 @@
+title: BITS Job Transfer
+id: 9b2e4f6a-1c3d-4e5f-8a7b-9c0d1e2f3a41
+status: experimental
+description: Detects BITS transfers initiated with bitsadmin or the Start-BitsTransfer PowerShell cmdlet.
+references:
+  - https://attack.mitre.org/techniques/T1197/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1197
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_bitsadmin:
+    Image|endswith: '\bitsadmin.exe'
+    CommandLine|contains: '/transfer'
+  selection_powershell:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains: 'Start-BitsTransfer'
+  condition: selection_bitsadmin or selection_powershell
+level: medium
+falsepositives:
+  - Enterprise software distribution using BITS

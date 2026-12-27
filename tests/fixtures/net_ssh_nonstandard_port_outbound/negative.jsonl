@@ -1,0 +1,2 @@
+{"id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.70", "id.resp_p": 22, "service": "ssh", "proto": "tcp", "conn_state": "SF"}
+{"id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.70", "id.resp_p": 80, "service": "http", "proto": "tcp", "conn_state": "SF"}

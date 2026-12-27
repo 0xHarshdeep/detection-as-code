@@ -1,0 +1,26 @@
+title: Zeek DNS TXT Query Burst
+id: 5a1e7c3f-6b8d-4f0e-8a2b-4d5e6f7a8b90
+status: experimental
+description: Detects DNS TXT record queries, commonly abused for data exfiltration and C2 tasking; add a count threshold in the SIEM.
+references:
+  - https://attack.mitre.org/techniques/T1048/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection:
+    qtype_name: 'TXT'
+  filter_mail_auth:
+    query|contains:
+      - '._domainkey.'
+      - '_dmarc.'
+      - '_spf.'
+  condition: selection and not filter_mail_auth
+level: low
+falsepositives:
+  - SPF/DKIM/DMARC lookups and SaaS verification records

@@ -1,0 +1,28 @@
+title: Defender Tampering via Registry
+id: 8b1c3a5d-0f2e-4b4c-9d6e-8f9a0b1c2d30
+status: experimental
+description: Detects registry changes disabling Microsoft Defender antivirus or real-time protection.
+references:
+  - https://attack.mitre.org/techniques/T1685/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\Windows Defender\'
+  selection_value:
+    TargetObject|contains:
+      - 'DisableAntiSpyware'
+      - 'DisableAntiVirus'
+      - 'DisableRealtimeMonitoring'
+      - 'DisableIOAVProtection'
+      - 'DisableBehaviorMonitoring'
+  condition: selection_key and selection_value
+level: high
+falsepositives:
+  - Third-party security products or hardened baseline images

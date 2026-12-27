@@ -1,0 +1,2 @@
+{"ts": 1700000020.0, "id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.50", "id.resp_p": 8443, "server_name": "update.evil.example", "validation_status": "self signed certificate", "issuer": "CN=selfsigned", "subject": "CN=update.evil.example"}
+{"ts": 1700000021.0, "id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.50", "id.resp_p": 8443, "server_name": "update.evil.example", "validation_status": "unknown_ca", "issuer": "CN=SelfSigned"}

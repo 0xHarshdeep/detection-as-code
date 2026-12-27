@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\wevtutil.exe" and (TargetProcessCommandLine contains " cl " or TargetProcessCommandLine contains " sl " or TargetProcessCommandLine contains " clear-log" or TargetProcessCommandLine contains " set-log" or TargetProcessCommandLine contains " cl ") and (TargetProcessCommandLine contains "Security" or TargetProcessCommandLine contains "System" or TargetProcessCommandLine contains "Application")

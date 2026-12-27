@@ -1,0 +1,1 @@
+any where type:"EXECVE" and ((comm:"auditctl" and (a1 like~ ("*-D*", "*-e*"))) or ((comm like~ ("rm", "truncate", "shred")) and (a1:"*audit.log*" or a2:"*audit.log*")))

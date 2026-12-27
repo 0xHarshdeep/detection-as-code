@@ -1,0 +1,1 @@
+any where (process.executable:"*\\bitsadmin.exe" and process.command_line:"*/transfer*") or ((process.executable like~ ("*\\powershell.exe", "*\\pwsh.exe")) and process.command_line:"*Start-BitsTransfer*")

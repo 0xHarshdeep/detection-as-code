@@ -1,0 +1,1 @@
+user_agent IN ("*PowerShell*", "*WindowsPowerShell*", "*curl/*", "*Wget/*", "*python-requests*", "*Python-urllib*", "*Go-http-client*", "*Microsoft BITS*")

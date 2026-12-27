@@ -1,0 +1,2 @@
+{"type": "EXECVE", "comm": "chmod", "a0": "chmod", "a1": "u+s", "a2": "/tmp/rootshell", "key": "exec"}
+{"type": "EXECVE", "comm": "chmod", "a0": "chmod", "a1": "4755", "a2": "/tmp/busybox", "key": "exec"}

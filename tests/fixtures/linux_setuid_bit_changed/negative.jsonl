@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "chmod", "a0": "chmod", "a1": "644", "a2": "/tmp/rootshell", "key": "exec"}

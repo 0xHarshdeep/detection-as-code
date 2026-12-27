@@ -1,0 +1,23 @@
+title: Zeek Large Outbound HTTP POST
+id: 0b6f2d8a-1c3e-4a5f-9b7c-9e0f1a2b3c45
+status: experimental
+description: Detects large outbound HTTP POST bodies consistent with data exfiltration.
+references:
+  - https://attack.mitre.org/techniques/T1048/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.exfiltration
+  - attack.t1048
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    method: 'POST'
+  size:
+    request_body_len|gt: 5000000
+  condition: selection and size
+level: medium
+falsepositives:
+  - Software uploads, backups and video/telemetry uploads

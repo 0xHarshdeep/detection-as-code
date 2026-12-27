@@ -1,0 +1,1 @@
+any where type:"EXECVE" and comm:"chmod" and (a1 like~ ("*u+s*", "*4755*", "*6755*"))

@@ -1,0 +1,33 @@
+title: Defender Preference Tampering via PowerShell
+id: 6a9f1e3b-8d0c-4f2a-9b4c-6d7e8f9a0b18
+status: experimental
+description: Detects PowerShell modifying Microsoft Defender preferences such as exclusions or real-time monitoring.
+references:
+  - https://attack.mitre.org/techniques/T1685/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - 'Add-MpPreference'
+      - 'Set-MpPreference'
+  selection_evasion:
+    CommandLine|contains:
+      - 'Exclusion'
+      - 'DisableRealtimeMonitoring'
+      - 'DisableIOAVProtection'
+      - 'DisableBehaviorMonitoring'
+  condition: selection_img and selection_cmd and selection_evasion
+level: high
+falsepositives:
+  - Endpoint management scripts configuring Defender exclusions

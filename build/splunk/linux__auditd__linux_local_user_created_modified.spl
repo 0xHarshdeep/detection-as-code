@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("useradd", "usermod", "adduser", "passwd", "chpasswd")

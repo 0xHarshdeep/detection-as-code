@@ -1,0 +1,36 @@
+title: Base64 Decode to Shell
+id: 9c5a1e7d-0f2b-4c4a-9d6e-8f9a0b1c2d19
+status: experimental
+description: Detects base64-decoded content piped into a shell interpreter.
+references:
+  - https://attack.mitre.org/techniques/T1140/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1140
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'dash'
+  selection_decode:
+    a2|contains:
+      - 'base64 -d'
+      - 'base64 --decode'
+  selection_pipe:
+    a2|contains:
+      - '| sh'
+      - '| bash'
+      - '|sh'
+      - '|bash'
+  condition: selection_type and selection_cmd and selection_decode and selection_pipe
+level: high
+falsepositives:
+  - Deployment scripts decoding encoded bootstrap payloads

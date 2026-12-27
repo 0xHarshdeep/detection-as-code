@@ -1,0 +1,33 @@
+title: Msiexec Remote MSI Execution
+id: 5f8e0d2a-7c9b-4e1f-8a3b-5c6d7e8f9a07
+status: experimental
+description: Detects msiexec installing a package from an HTTP or UNC path.
+references:
+  - https://attack.mitre.org/techniques/T1218/007/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1218.007
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\msiexec.exe'
+      - '\msiexec'
+  selection_cmd:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - '\\'
+  selection_install:
+    CommandLine|contains:
+      - '/i '
+      - '/package '
+      - '/q '
+  condition: selection_img and selection_cmd and selection_install
+level: medium
+falsepositives:
+  - Software distribution pushing installers from HTTP shares

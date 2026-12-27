@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\msiexec.exe", "CommandLine": "msiexec.exe /i C:\\Temp\\local.msi /qn", "User": "CORP\\admin"}

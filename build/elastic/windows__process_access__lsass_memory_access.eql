@@ -1,0 +1,1 @@
+any where winlog.event_data.TargetImage:"*\\lsass.exe" and (winlog.event_data.GrantedAccess like~ ("0x1010", "0x1fffff", "0x1410", "0x147a"))

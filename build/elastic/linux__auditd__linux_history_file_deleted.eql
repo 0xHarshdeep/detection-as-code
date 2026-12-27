@@ -1,0 +1,1 @@
+any where type:"EXECVE" and comm:"rm" and ((a1 like~ ("*.bash_history*", "*.zsh_history*")) or (a2 like~ ("*.bash_history*", "*.zsh_history*")))

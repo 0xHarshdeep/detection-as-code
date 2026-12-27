@@ -1,0 +1,30 @@
+title: Crontab Modified
+id: 4d0b6f2e-5a7c-4d9b-8e1f-3a4b5c6d7e64
+status: experimental
+description: Detects crontab edits or writes into cron directories used for persistence.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_crontab:
+    comm: 'crontab'
+    a1|contains:
+      - '-e'
+      - '-r'
+  selection_crondir:
+    a1|contains: '/etc/cron'
+  selection_crondir_a2:
+    a2|contains: '/etc/cron'
+  condition: selection_type and (selection_crontab or selection_crondir or selection_crondir_a2)
+level: medium
+falsepositives:
+  - Configuration management writing cron files

@@ -1,0 +1,1 @@
+any where rcode_name:"NXDOMAIN" and (query regex~ "^[a-z0-9]{24,}\.[a-z0-9-]+\.[a-z]{2,}$" or query regex~ "^[0-9a-f]{20,}\.")

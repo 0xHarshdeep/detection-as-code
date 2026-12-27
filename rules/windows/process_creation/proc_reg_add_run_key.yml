@@ -1,0 +1,25 @@
+title: Reg Add Run Key Persistence
+id: 0a3f5e7b-2d4c-4f6a-9b8c-0d1e2f3a4b52
+status: experimental
+description: Detects reg.exe writing a value under a Windows Run key.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\reg.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - ' add '
+      - '\CurrentVersion\Run'
+  condition: selection_img and selection_cmd
+level: medium
+falsepositives:
+  - Installers and endpoint management agents writing Run keys

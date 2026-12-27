@@ -1,0 +1,1 @@
+type="EXECVE" (comm="crontab" a1 IN ("*-e*", "*-r*")) OR a1="*/etc/cron*" OR a2="*/etc/cron*"

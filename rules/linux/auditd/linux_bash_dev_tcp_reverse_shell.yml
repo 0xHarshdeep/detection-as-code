@@ -1,0 +1,30 @@
+title: Bash Dev Tcp Reverse Shell
+id: 1a7e3c9b-2d4f-4a6e-9b8c-0d1e2f3a4b31
+status: experimental
+description: Detects a shell command using bash /dev/tcp or /dev/udp redirection, a common reverse shell technique.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'dash'
+  selection_redir:
+    a2|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  condition: selection_type and selection_cmd and selection_redir
+level: high
+falsepositives:
+  - Legitimate diagnostic scripts testing TCP reachability

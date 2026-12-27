@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("useradd", "usermod", "adduser", "passwd", "chpasswd"))

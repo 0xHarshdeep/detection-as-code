@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "dash")) and (a2 contains "/dev/tcp/" or a2 contains "/dev/udp/")

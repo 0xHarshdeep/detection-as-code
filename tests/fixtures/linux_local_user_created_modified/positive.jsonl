@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "useradd", "a0": "useradd", "a1": "-m", "a2": "-s", "a3": "/bin/bash", "auid": "1000", "key": "exec"}

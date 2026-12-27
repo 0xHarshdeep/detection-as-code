@@ -1,0 +1,2 @@
+DeviceEvents
+| where TargetImage endswith "\\lsass.exe" and (GrantedAccess in~ ("0x1010", "0x1fffff", "0x1410", "0x147a"))

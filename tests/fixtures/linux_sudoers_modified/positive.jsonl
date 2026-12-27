@@ -1,0 +1,2 @@
+{"type": "EXECVE", "comm": "visudo", "a0": "visudo", "a1": "/etc/sudoers", "key": "exec"}
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "echo 'attacker ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers.d/attacker", "key": "exec", "uid": "0", "auid": "1000"}

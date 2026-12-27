@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("gdb", "gcore", "strace")) and (a1 contains "-p" or a1 contains "--pid" or a1 contains "attach")

@@ -1,0 +1,28 @@
+title: Setuid Bit Changed
+id: 3c9a5e1d-4f6b-4c8a-9d0e-2f3a4b5c6d53
+status: experimental
+description: Detects chmod granting the setuid bit to a file, used for local privilege escalation.
+references:
+  - https://attack.mitre.org/techniques/T1548/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.001
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm: 'chmod'
+  selection_arg:
+    a1|contains:
+      - 'u+s'
+      - '4755'
+      - '6755'
+  condition: selection_type and selection_cmd and selection_arg
+level: medium
+falsepositives:
+  - Software installers setting setuid on packaged binaries

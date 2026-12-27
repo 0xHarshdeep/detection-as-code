@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm =~ "visudo" or ((comm in~ ("bash", "sh")) and (a2 contains "> /etc/sudoers" or a2 contains ">> /etc/sudoers" or a2 contains ">/etc/sudoers" or a2 contains ">>/etc/sudoers")) or (comm =~ "tee" and a1 contains "/etc/sudoers") or (comm =~ "tee" and a2 contains "/etc/sudoers"))

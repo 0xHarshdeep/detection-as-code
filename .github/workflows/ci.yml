@@ -1,0 +1,46 @@
+name: detection-ci
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-convert-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint rule metadata
+        run: python scripts/lint_metadata.py rules/
+
+      - name: Validate Sigma rules
+        run: sigma check rules/
+
+      - name: Convert rules to SPL, KQL and EQL
+        run: bash scripts/convert.sh
+
+      - name: Test rules against fixtures
+        run: |
+          python -m pytest tests/ -q
+          python -m dettest rules/ tests/fixtures/ --verbose
+
+      - name: Upload converted queries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: detection-build
+          path: build/

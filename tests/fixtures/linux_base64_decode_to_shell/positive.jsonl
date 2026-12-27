@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "echo ZWNobyBoaQ== | base64 -d | bash", "key": "exec"}

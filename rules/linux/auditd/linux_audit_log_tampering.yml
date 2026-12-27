@@ -1,0 +1,37 @@
+title: Audit Log Tampering
+id: 7a3e9c5b-8d0f-4a2e-9b4c-6d7e8f9a0b97
+status: experimental
+description: Detects disabling audit rules with auditctl or deleting the audit log file.
+references:
+  - https://attack.mitre.org/techniques/T1685/004/
+  - https://attack.mitre.org/techniques/T1685/006/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.004
+  - attack.t1685.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_auditctl:
+    comm: 'auditctl'
+    a1|contains:
+      - '-D'
+      - '-e'
+  selection_rm:
+    comm:
+      - 'rm'
+      - 'truncate'
+      - 'shred'
+  selection_log_a1:
+    a1|contains: 'audit.log'
+  selection_log_a2:
+    a2|contains: 'audit.log'
+  condition: selection_type and (selection_auditctl or (selection_rm and (selection_log_a1 or selection_log_a2)))
+level: high
+falsepositives:
+  - Log rotation tooling (normally logrotate, not rm/truncate)

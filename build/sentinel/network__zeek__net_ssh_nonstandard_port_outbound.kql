@@ -1,0 +1,2 @@
+ZeekConn_CL
+| where service =~ "ssh" and ('id.resp_p' in~ ("22", "2222", "2200", "22222")) and (not('id.resp_p' == 22))

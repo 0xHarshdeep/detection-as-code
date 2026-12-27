@@ -57,6 +57,7 @@ def main(argv=None):
     parser.add_argument("rules_dir")
     parser.add_argument("fixtures_dir")
     parser.add_argument("--json", action="store_true", dest="as_json")
+    parser.add_argument("--verbose", "-v", action="store_true")
     args = parser.parse_args(argv)
 
     paths = rule_paths(args.rules_dir)
@@ -78,7 +79,9 @@ def main(argv=None):
         print(json.dumps(payload, indent=2))
     else:
         for result in failures:
-            if result["error"]:
+            if result["error"] and result["error"].startswith("missing fixture: "):
+                print(f"MISSING FIXTURE: {result['rule']} ({result['error'][17:]})")
+            elif result["error"]:
                 print(f"FAIL {result['rule']}: {result['error']}")
             else:
                 print(
@@ -88,11 +91,20 @@ def main(argv=None):
                 )
         if ok:
             positives = sum(r["positive_matched"] for r in results)
-            negatives = sum(r["negative_total"] for r in results)
+            negatives = sum(r["negative_matched"] for r in results)
             print(
                 f"dettest: {len(results)} rules passed "
-                f"({positives} positive events matched, {negatives} negative events rejected)."
+                f"({positives} positive events matched, {negatives} negative events matched, "
+                f"{sum(r['negative_total'] for r in results)} rejected)."
             )
         else:
             print(f"dettest: {len(failures)} of {len(results)} rules failed.")
+        if args.verbose:
+            for result in results:
+                status = "PASS" if result["passed"] else "FAIL"
+                print(
+                    f"{status} {result['rule']} "
+                    f"positive={result['positive_matched']}/{result['positive_total']} "
+                    f"negative_matched={result['negative_matched']}/{result['negative_total']}"
+                )
     return 0 if ok else 1

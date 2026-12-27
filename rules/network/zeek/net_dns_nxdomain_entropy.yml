@@ -1,0 +1,25 @@
+title: Zeek DNS NXDomain High Entropy Labels
+id: 7e3c9a5d-8f0b-4d2c-9e4f-6b7c8d9e0f12
+status: experimental
+description: Detects NXDOMAIN replies to queries with long high-entropy (likely DGA or tunnel) labels.
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection_nx:
+    rcode_name: 'NXDOMAIN'
+  selection_random:
+    query|re: '^[a-z0-9]{24,}\.[a-z0-9-]+\.[a-z]{2,}$'
+  selection_hex:
+    query|re: '^[0-9a-f]{20,}\.'
+  condition: selection_nx and (selection_random or selection_hex)
+level: medium
+falsepositives:
+  - Randomised CDN subdomains and privacy proxies

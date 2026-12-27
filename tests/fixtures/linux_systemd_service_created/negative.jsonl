@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "cp", "a0": "cp", "a1": "/tmp/worker.service", "a2": "/opt/app/worker.service", "key": "exec"}

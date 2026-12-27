@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "tee", "cp", "mv", "cat") a1="*authorized_keys*" OR a2="*authorized_keys*"

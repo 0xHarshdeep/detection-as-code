@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "dash") a2 IN ("*base64 -d*", "*base64 --decode*") a2 IN ("*| sh*", "*| bash*", "*|sh*", "*|bash*")

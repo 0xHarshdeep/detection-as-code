@@ -1,0 +1,25 @@
+title: Zeek DNS Long Subdomain Query
+id: 6d2b8f4c-7e9a-4c1b-8d3e-5a6b7c8d9e01
+status: experimental
+description: Detects DNS queries with long labels or subdomains, typical of DNS tunnelling and data exfiltration.
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection_resp:
+    qtype_name: 'A'
+  selection_len:
+    query|re: '^([A-Za-z0-9_-]{30,}\.){2,}[A-Za-z0-9_-]+\.'
+  selection_long:
+    query|re: '[A-Za-z0-9_-]{50,}\.'
+  condition: selection_resp and (selection_len or selection_long)
+level: medium
+falsepositives:
+  - Known SaaS and CDN wildcard domains with long labels

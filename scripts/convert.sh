@@ -20,10 +20,18 @@ while IFS= read -r -d '' rule; do
     "eql|ecs_windows|build/elastic/${slug}.eql"; do
     IFS='|' read -r target pipeline out <<< "$spec"
     pipeline_arg="-p $pipeline"
-    # sentinel_asim drops EventID and rejects Security-channel fields; Security
-    # rules map onto the SecurityEvent table through our own pipeline instead.
-    if [ "$target" = "kusto" ] && grep -q '^  service: security$' "$rule"; then
-      pipeline_arg="-p pipelines/sentinel_windows_security.yml"
+    # sentinel_asim has no table for Security, Linux auditd or Zeek events; map them
+    # through our own pipelines, while keeping sentinel_asim field mappings via sigma-cli.
+    if [ "$target" = "kusto" ]; then
+      if grep -q '^  service: security$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_windows_security.yml"
+      elif grep -q '^  service: auditd$\|^  product: linux$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_linux_auditd.yml"
+      elif grep -q '^  product: zeek$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_zeek.yml"
+      elif grep -q '^  category: \(process_access\|image_load\|network_connection\)$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_windows_sysmon.yml"
+      fi
     fi
     sigma convert -t "$target" $pipeline_arg -f default "$rule" > "$out" 2>/dev/null || {
       echo "CONVERT FAILED ($target): $rule" >&2

@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\sc.exe" and TargetProcessCommandLine contains "create"

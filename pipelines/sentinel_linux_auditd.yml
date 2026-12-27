@@ -1,0 +1,32 @@
+name: Sentinel Linux auditd tables
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: linux_auditd_table
+    type: set_state
+    key: query_table
+    val: LinuxAuditd_CL
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: auditd
+postprocessing:
+  - type: simple_template
+    template: "LinuxAuditd_CL\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: auditd
+  - type: simple_template
+    template: "Syslog\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: process_creation
+  - type: simple_template
+    template: "Syslog\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: file_event

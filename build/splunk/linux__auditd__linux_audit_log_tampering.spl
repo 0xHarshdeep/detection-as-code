@@ -1,0 +1,1 @@
+type="EXECVE" (comm="auditctl" a1 IN ("*-D*", "*-e*")) OR (comm IN ("rm", "truncate", "shred") a1="*audit.log*" OR a2="*audit.log*")

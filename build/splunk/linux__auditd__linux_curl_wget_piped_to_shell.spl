@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "dash") a2 IN ("*curl *", "*wget *") a2 IN ("*| sh*", "*| bash*", "*|sh*", "*|bash*")

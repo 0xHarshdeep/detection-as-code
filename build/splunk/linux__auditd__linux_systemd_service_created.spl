@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "tee", "cp", "mv") a1="*/etc/systemd/system/*" OR a2="*/etc/systemd/system/*"

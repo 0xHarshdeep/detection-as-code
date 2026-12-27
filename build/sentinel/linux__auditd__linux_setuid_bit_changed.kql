@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and comm =~ "chmod" and (a1 contains "u+s" or a1 contains "4755" or a1 contains "6755")

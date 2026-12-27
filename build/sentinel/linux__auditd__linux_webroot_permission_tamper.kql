@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and comm =~ "chmod" and (a1 contains "-R" or a1 contains "777") and ((a2 contains "/var/www" or a2 contains "/srv") or (a3 contains "/var/www" or a3 contains "/srv"))

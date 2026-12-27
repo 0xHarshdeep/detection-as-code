@@ -1,0 +1,2 @@
+ZeekSSL_CL
+| where validation_status =~ "self signed certificate" or (issuer endswith "CN=selfsigned" or issuer endswith "CN=SelfSigned")

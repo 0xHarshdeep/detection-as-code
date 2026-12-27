@@ -1,0 +1,2 @@
+imRegistry
+| where RegistryKey endswith "\\Windows Defender*" and (RegistryKey contains "DisableAntiSpyware" or RegistryKey contains "DisableAntiVirus" or RegistryKey contains "DisableRealtimeMonitoring" or RegistryKey contains "DisableIOAVProtection" or RegistryKey contains "DisableBehaviorMonitoring")

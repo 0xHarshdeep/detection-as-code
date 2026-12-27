@@ -1,0 +1,1 @@
+any where validation_status:"self signed certificate" or (issuer like~ ("*CN=selfsigned", "*CN=SelfSigned"))

@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "tee", "cp", "mv", "echo")) and (a1 contains "/etc/ld.so.preload" or a2 contains "/etc/ld.so.preload")

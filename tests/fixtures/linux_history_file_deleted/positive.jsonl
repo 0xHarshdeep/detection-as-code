@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "rm", "a0": "rm", "a1": "/home/analyst/.bash_history", "key": "exec"}

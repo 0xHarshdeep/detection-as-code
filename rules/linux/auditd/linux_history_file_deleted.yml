@@ -1,0 +1,31 @@
+title: Shell History File Deleted
+id: 3a9e5c1b-4d6f-4a8e-9b0c-2d3e4f5a6b53
+status: experimental
+description: Detects removal of shell history files to cover tracks.
+references:
+  - https://attack.mitre.org/techniques/T1070/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1070.003
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm: 'rm'
+  selection_target_a1:
+    a1|contains:
+      - '.bash_history'
+      - '.zsh_history'
+  selection_target_a2:
+    a2|contains:
+      - '.bash_history'
+      - '.zsh_history'
+  condition: selection_type and selection_cmd and (selection_target_a1 or selection_target_a2)
+level: medium
+falsepositives:
+  - Users cleaning their own history files

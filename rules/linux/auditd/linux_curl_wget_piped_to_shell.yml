@@ -1,0 +1,36 @@
+title: Curl or Wget Piped to Shell
+id: 2b8f4d0c-3e5a-4b7f-8c9d-1e2f3a4b5c42
+status: experimental
+description: Detects curl or wget output piped directly into a shell interpreter.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'dash'
+  selection_download:
+    a2|contains:
+      - 'curl '
+      - 'wget '
+  selection_pipe:
+    a2|contains:
+      - '| sh'
+      - '| bash'
+      - '|sh'
+      - '|bash'
+  condition: selection_type and selection_cmd and selection_download and selection_pipe
+level: high
+falsepositives:
+  - Installer scripts that pipe a vendor script to sh (should be allow-listed)

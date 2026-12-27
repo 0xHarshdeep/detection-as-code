@@ -1,0 +1,2 @@
+ZeekConn_CL
+| where (conn_state =~ "S0" and ('id.resp_p' in~ ("22", "23", "25", "53", "139", "445", "1433", "3306", "3389"))) and (not((''id.resp_h'' startswith "10." or ''id.resp_h'' startswith "192.168." or ''id.resp_h'' startswith "172.16.")))

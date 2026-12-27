@@ -1,0 +1,29 @@
+title: Zeek Outbound SSH on Non Standard Port
+id: 4f0d6b2e-5a7c-4e9d-9f1a-3c4d5e6f7a89
+status: experimental
+description: Detects outbound SSH connections on non-standard ports, used for tunneling or lateral movement.
+references:
+  - https://attack.mitre.org/techniques/T1021/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.lateral-movement
+  - attack.t1021.004
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection_service:
+    service: 'ssh'
+  selection_port:
+    id.resp_p:
+      - 22
+      - 2222
+      - 2200
+      - 22222
+  filter_std:
+    id.resp_p: 22
+  condition: selection_service and selection_port and not filter_std
+level: low
+falsepositives:
+  - Git hosting and backup providers offering SSH on alternate ports

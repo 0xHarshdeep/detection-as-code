@@ -1,0 +1,2 @@
+ZeekHTTP_CL
+| where user_agent contains "PowerShell" or user_agent contains "WindowsPowerShell" or user_agent contains "curl/" or user_agent contains "Wget/" or user_agent contains "python-requests" or user_agent contains "Python-urllib" or user_agent contains "Go-http-client" or user_agent contains "Microsoft BITS"

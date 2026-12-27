@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessName endswith "\\powershell.exe" or TargetProcessName endswith "\\pwsh.exe") and (TargetProcessCommandLine contains "Add-MpPreference" or TargetProcessCommandLine contains "Set-MpPreference") and (TargetProcessCommandLine contains "Exclusion" or TargetProcessCommandLine contains "DisableRealtimeMonitoring" or TargetProcessCommandLine contains "DisableIOAVProtection" or TargetProcessCommandLine contains "DisableBehaviorMonitoring")

@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExample attacker@lab' >> /home/analyst/.ssh/authorized_keys", "key": "exec"}

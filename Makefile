@@ -1,7 +1,8 @@
 PY ?= python
 RULES := rules
+FIXTURES := tests/fixtures
 
-.PHONY: validate convert test all clean
+.PHONY: validate convert test dettest all clean
 
 validate:
 	$(PY) scripts/lint_metadata.py $(RULES)
@@ -10,8 +11,12 @@ validate:
 convert:
 	bash scripts/convert.sh
 
+dettest:
+	$(PY) -m dettest $(RULES) $(FIXTURES)
+
 test:
 	$(PY) -m pytest tests/ -q
+	$(PY) -m dettest $(RULES) $(FIXTURES)
 
 all: validate convert test
 

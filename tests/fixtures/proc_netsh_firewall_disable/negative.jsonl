@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\netsh.exe", "CommandLine": "netsh.exe advfirewall show allprofiles", "User": "CORP\\admin"}

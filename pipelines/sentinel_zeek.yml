@@ -1,0 +1,62 @@
+name: Sentinel Zeek tables
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: zeek_dns_table
+    type: set_state
+    key: query_table
+    val: ZeekDns_CL
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: dns
+  - id: zeek_http_table
+    type: set_state
+    key: query_table
+    val: ZeekHTTP_CL
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: http
+  - id: zeek_conn_table
+    type: set_state
+    key: query_table
+    val: ZeekConn_CL
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: conn
+  - id: zeek_ssl_table
+    type: set_state
+    key: query_table
+    val: ZeekSSL_CL
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: ssl
+postprocessing:
+  - type: simple_template
+    template: "ZeekDns_CL\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: dns
+  - type: simple_template
+    template: "ZeekHTTP_CL\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: http
+  - type: simple_template
+    template: "ZeekConn_CL\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: conn
+  - type: simple_template
+    template: "ZeekSSL_CL\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: ssl

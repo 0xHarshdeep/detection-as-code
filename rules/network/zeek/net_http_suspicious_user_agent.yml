@@ -1,0 +1,29 @@
+title: Zeek HTTP Suspicious User Agent
+id: 9a5e1c7f-0b2d-4f4e-8a6b-8d9e0f1a2b34
+status: experimental
+description: Detects HTTP requests with scripted or command-line user agents.
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    user_agent|contains:
+      - 'PowerShell'
+      - 'WindowsPowerShell'
+      - 'curl/'
+      - 'Wget/'
+      - 'python-requests'
+      - 'Python-urllib'
+      - 'Go-http-client'
+      - 'Microsoft BITS'
+  condition: selection
+level: low
+falsepositives:
+  - Legitimate automation, package managers and scheduled health checks

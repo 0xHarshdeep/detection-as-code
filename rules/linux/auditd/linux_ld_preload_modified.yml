@@ -1,0 +1,33 @@
+title: Ld Preload Modified
+id: 5c1a7e3d-6f8b-4c0a-9d2e-4f5a6b7c8d75
+status: experimental
+description: Detects writes to /etc/ld.so.preload, used to force-load a malicious shared library.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_write:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'tee'
+      - 'cp'
+      - 'mv'
+      - 'echo'
+  selection_target_a1:
+    a1|contains: '/etc/ld.so.preload'
+  selection_target_a2:
+    a2|contains: '/etc/ld.so.preload'
+  condition: selection_type and selection_write and (selection_target_a1 or selection_target_a2)
+level: high
+falsepositives:
+  - Rare performance-monitoring preload setups

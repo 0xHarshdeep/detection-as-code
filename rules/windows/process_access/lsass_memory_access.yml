@@ -1,0 +1,27 @@
+title: LSASS Memory Access
+id: 9c2d4b6e-1a3f-4c5d-8e7f-9a0b1c2d3e41
+status: experimental
+description: Detects a process opening a handle to lsass.exe with credential-dumping access rights.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection_target:
+    TargetImage|endswith: '\lsass.exe'
+  selection_access:
+    GrantedAccess:
+      - '0x1010'
+      - '0x1fffff'
+      - '0x1410'
+      - '0x147a'
+  condition: selection_target and selection_access
+level: critical
+falsepositives:
+  - EDR, backup and identity agents that read process memory

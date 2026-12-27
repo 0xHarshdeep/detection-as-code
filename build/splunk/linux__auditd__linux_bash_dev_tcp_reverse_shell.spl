@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "dash") a2 IN ("*/dev/tcp/*", "*/dev/udp/*")

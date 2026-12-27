@@ -1,0 +1,1 @@
+TargetObject="*\\Windows Defender\\*" TargetObject IN ("*DisableAntiSpyware*", "*DisableAntiVirus*", "*DisableRealtimeMonitoring*", "*DisableIOAVProtection*", "*DisableBehaviorMonitoring*")

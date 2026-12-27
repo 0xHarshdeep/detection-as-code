@@ -1,0 +1,1 @@
+service="ssh" id.resp_p IN (22, 2222, 2200, 22222) NOT id.resp_p=22

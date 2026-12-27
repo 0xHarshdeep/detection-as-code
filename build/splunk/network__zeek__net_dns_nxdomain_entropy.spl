@@ -1,0 +1,6 @@
+rcode_name="NXDOMAIN"
+| rex field=query "(?<queryMatch>^[a-z0-9]{24,}\\.[a-z0-9-]+\\.[a-z]{2,}$)"
+| eval queryCondition=if(isnotnull(queryMatch), "true", "false")
+| rex field=query "(?<queryMatch2>^[0-9a-f]{20,}\\.)"
+| eval queryCondition2=if(isnotnull(queryMatch2), "true", "false")
+| search queryCondition="true" OR queryCondition2="true"

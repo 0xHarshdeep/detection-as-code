@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "cat /etc/sudoers", "key": "exec", "uid": "1000", "auid": "1000"}

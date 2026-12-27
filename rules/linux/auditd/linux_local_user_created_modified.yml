@@ -1,0 +1,28 @@
+title: Local User Created or Modified
+id: 8b4f0d6c-9e1a-4b3f-8c5d-7e8f9a0b1c08
+status: experimental
+description: Detects user management binaries creating or modifying local accounts.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'useradd'
+      - 'usermod'
+      - 'adduser'
+      - 'passwd'
+      - 'chpasswd'
+  condition: selection_type and selection_cmd
+level: medium
+falsepositives:
+  - Onboarding automation creating accounts

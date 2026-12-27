@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "rm", "a0": "rm", "a1": "/tmp/notes.txt", "key": "exec"}

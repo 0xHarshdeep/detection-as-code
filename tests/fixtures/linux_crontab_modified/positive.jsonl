@@ -1,0 +1,2 @@
+{"type": "EXECVE", "comm": "crontab", "a0": "crontab", "a1": "-e", "key": "exec"}
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "echo '* * * * * /tmp/b' > /etc/cron.d/persist", "key": "exec"}

@@ -1,0 +1,32 @@
+title: Systemd Service Created
+id: 4b0f6d2c-5e7a-4b9f-8c1d-3e4f5a6b7c64
+status: experimental
+description: Detects writes of a systemd unit file under /etc/systemd/system.
+references:
+  - https://attack.mitre.org/techniques/T1543/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1543.002
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_write:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'tee'
+      - 'cp'
+      - 'mv'
+  selection_target_a1:
+    a1|contains: '/etc/systemd/system/'
+  selection_target_a2:
+    a2|contains: '/etc/systemd/system/'
+  condition: selection_type and selection_write and (selection_target_a1 or selection_target_a2)
+level: medium
+falsepositives:
+  - Package managers or admins installing services

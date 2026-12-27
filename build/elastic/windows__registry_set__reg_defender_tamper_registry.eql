@@ -1,0 +1,1 @@
+any where registry.path:"*\\Windows Defender\\*" and (registry.path like~ ("*DisableAntiSpyware*", "*DisableAntiVirus*", "*DisableRealtimeMonitoring*", "*DisableIOAVProtection*", "*DisableBehaviorMonitoring*"))

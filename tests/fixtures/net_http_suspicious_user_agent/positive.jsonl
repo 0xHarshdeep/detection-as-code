@@ -1,0 +1,2 @@
+{"method": "GET", "host": "203.0.113.50", "uri": "/stage2.ps1", "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) WindowsPowerShell/5.1.19041", "status_code": 200}
+{"method": "GET", "host": "203.0.113.50", "uri": "/a", "user_agent": "python-requests/2.31.0", "status_code": 404}

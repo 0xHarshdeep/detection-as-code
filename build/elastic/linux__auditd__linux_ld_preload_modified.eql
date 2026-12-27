@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "tee", "cp", "mv", "echo")) and (a1:"*/etc/ld.so.preload*" or a2:"*/etc/ld.so.preload*")

@@ -1,0 +1,1 @@
+validation_status="self signed certificate" OR issuer IN ("*CN=selfsigned", "*CN=SelfSigned")

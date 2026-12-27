@@ -1,0 +1,1 @@
+any where process.executable:"*\\logman.exe" and (process.command_line like~ ("* delete *", "* stop *", "* -delete*", "* -stop*"))

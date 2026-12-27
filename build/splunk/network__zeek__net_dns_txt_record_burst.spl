@@ -1,0 +1,1 @@
+qtype_name="TXT" NOT (query IN ("*._domainkey.*", "*_dmarc.*", "*_spf.*"))

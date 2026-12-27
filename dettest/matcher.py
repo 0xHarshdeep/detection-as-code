@@ -2,8 +2,11 @@ import re
 
 from .loader import UnsupportedFeature
 
-_ALLOWED_MODIFIERS = {"contains", "startswith", "endswith", "all", "any"}
-_BASE_MODIFIERS = {"contains", "startswith", "endswith"}
+_ALLOWED_MODIFIERS = {
+    "contains", "startswith", "endswith", "all", "any",
+    "gt", "lt", "gte", "lte", "re", "i", "m", "s",
+}
+_BASE_MODIFIERS = {"contains", "startswith", "endswith", "gt", "lt", "gte", "lte", "re"}
 _TOKEN_RE = re.compile(r"\s*(?:(?P<paren>[()])|(?P<word>[A-Za-z_][A-Za-z0-9_]*)|(?P<other>\S))")
 
 
@@ -44,9 +47,26 @@ def _as_bool(value):
     return None
 
 
-def _match_value(value, pattern, mode):
+def _match_value(value, pattern, mode, flags=0):
     if value is None:
         return False
+    if mode in ("gt", "lt", "gte", "lte"):
+        try:
+            number = float(value)
+            bound = float(pattern)
+        except (TypeError, ValueError):
+            return False
+        if mode == "gt":
+            return number > bound
+        if mode == "lt":
+            return number < bound
+        if mode == "gte":
+            return number >= bound
+        return number <= bound
+    if mode == "re":
+        if not isinstance(pattern, str):
+            raise UnsupportedFeature(f"unsupported regex value: {pattern!r}")
+        return re.search(pattern, str(value), flags) is not None
     if isinstance(pattern, bool):
         return _as_bool(value) == pattern
     if isinstance(pattern, (int, float)):
@@ -93,18 +113,25 @@ def _parse_modifiers(key, path):
     if len(bases) > 1:
         raise UnsupportedFeature(f"{path}: conflicting modifiers on {field}")
     mode = bases[0] if bases else "equals"
-    return field, mode, "all" in mods
+    flags = 0
+    if "i" in mods:
+        flags |= re.IGNORECASE
+    if "m" in mods:
+        flags |= re.MULTILINE
+    if "s" in mods:
+        flags |= re.DOTALL
+    return field, mode, "all" in mods, flags
 
 
 def _match_field(event, key, expected, path):
     if isinstance(expected, dict):
         raise UnsupportedFeature(f"{path}: nested mapping value for {key} is not supported")
-    field, mode, match_all = _parse_modifiers(key, path)
+    field, mode, match_all, flags = _parse_modifiers(key, path)
     value = _get_field(event, field)
     patterns = expected if isinstance(expected, list) else [expected]
     if not patterns:
         return False
-    results = [_match_value(value, pattern, mode) for pattern in patterns]
+    results = [_match_value(value, pattern, mode, flags) for pattern in patterns]
     return all(results) if match_all else any(results)
 
 

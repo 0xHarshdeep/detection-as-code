@@ -1,0 +1,48 @@
+name: Sentinel Sysmon category tables
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: process_access_table
+    type: set_state
+    key: query_table
+    val: DeviceEvents
+    rule_conditions:
+      - type: logsource
+        category: process_access
+        product: windows
+  - id: image_load_table
+    type: set_state
+    key: query_table
+    val: DeviceImageLoadEvents
+    rule_conditions:
+      - type: logsource
+        category: image_load
+        product: windows
+  - id: network_connection_table
+    type: set_state
+    key: query_table
+    val: DeviceNetworkEvents
+    rule_conditions:
+      - type: logsource
+        category: network_connection
+        product: windows
+postprocessing:
+  - type: simple_template
+    template: "DeviceEvents\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        category: process_access
+        product: windows
+  - type: simple_template
+    template: "DeviceImageLoadEvents\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        category: image_load
+        product: windows
+  - type: simple_template
+    template: "DeviceNetworkEvents\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        category: network_connection
+        product: windows

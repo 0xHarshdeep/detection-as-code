@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "dash")) and (a2 like~ ("*curl *", "*wget *")) and (a2 like~ ("*| sh*", "*| bash*", "*|sh*", "*|bash*"))

@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\netsh.exe" and ((TargetProcessCommandLine contains "advfirewall" and TargetProcessCommandLine contains "state off") or (TargetProcessCommandLine contains "advfirewall" and TargetProcessCommandLine contains "opcode=set" and TargetProcessCommandLine contains "enable=no"))
