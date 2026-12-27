@@ -1,6 +1,6 @@
 name: detection-ci
 
-on:
+"on":
   pull_request:
   push:
     branches: [main]
@@ -44,8 +44,11 @@ jobs:
       - name: Check tuning log references
         run: python -m pytest tests/test_tuning_refs.py -q
 
-      - name: Check committed build is fresh
-        run: git diff --exit-code build/
+      - name: Build coverage and metrics
+        run: make coverage
+
+      - name: Fail if generated reports or build are stale
+        run: git diff --exit-code reports/coverage.json reports/coverage.md reports/metrics.md build/
 
       - name: Upload converted queries
         if: always()

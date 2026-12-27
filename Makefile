@@ -2,7 +2,7 @@ PY ?= python
 RULES := rules
 FIXTURES := tests/fixtures
 
-.PHONY: validate convert test dettest fixtures all clean
+.PHONY: validate convert test dettest fixtures coverage all clean
 
 validate:
 	$(PY) scripts/lint_metadata.py $(RULES)
@@ -22,7 +22,11 @@ test:
 	$(PY) -m dettest $(RULES) $(FIXTURES)
 	$(PY) scripts/check_fixtures.py $(RULES) $(FIXTURES)
 
-all: validate convert test
+coverage:
+	$(PY) scripts/build_coverage.py --rules $(RULES) --out reports/coverage.json --md reports/coverage.md
+	$(PY) scripts/build_metrics.py --rules $(RULES) --fixtures $(FIXTURES) --build build --out reports/metrics.md
+
+all: validate convert test coverage
 
 clean:
 	rm -rf build/splunk build/sentinel build/elastic .pytest_cache
