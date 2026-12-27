@@ -1,0 +1,29 @@
+title: Privileged Group Member Added
+id: 4d8b0f6c-1e5a-4b7d-8f9c-3a4b5c6d7e84
+status: experimental
+description: Detects adding a member to a privileged domain group such as Domain Admins or Administrators.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_event:
+    EventID:
+      - 4728
+      - 4732
+  selection_group:
+    TargetUserName:
+      - 'Domain Admins'
+      - 'Enterprise Admins'
+      - 'Administrators'
+      - 'Schema Admins'
+  condition: selection_event and selection_group
+level: high
+falsepositives:
+  - Approved privileged access workflows

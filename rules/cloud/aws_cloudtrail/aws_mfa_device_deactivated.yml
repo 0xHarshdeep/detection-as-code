@@ -1,0 +1,24 @@
+title: AWS MFA Device Deactivated
+id: 0a7e3c9f-1b5d-4f6e-8c8a-3d4e5f6a7b87
+status: experimental
+description: Detects removal or deactivation of an MFA device from an IAM user.
+references:
+  - https://attack.mitre.org/techniques/T1556/006/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1556.006
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName:
+      - 'DeactivateMFADevice'
+      - 'DeleteVirtualMFADevice'
+  condition: selection
+level: high
+falsepositives:
+  - IAM administrators replacing lost MFA devices with a ticket

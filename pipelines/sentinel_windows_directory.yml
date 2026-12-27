@@ -1,0 +1,20 @@
+name: Sentinel Windows directory service events
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: directory_service_table
+    type: set_state
+    key: query_table
+    val: WindowsEvent
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: directory-service
+postprocessing:
+  - type: simple_template
+    template: "WindowsEvent\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: directory-service

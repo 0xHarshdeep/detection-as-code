@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("nc", "ncat", "netcat", "socat")) and ((a1 contains "-e " or a1 contains "-c " or a1 contains "EXEC:") or (a2 contains "/bin/bash" or a2 contains "/bin/sh"))

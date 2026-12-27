@@ -1,0 +1,1 @@
+{"EventID": 4648, "TargetUserName": "admin", "TargetDomainName": "CORP", "TargetServerName": "fileserver.corp.example", "ProcessName": "C:\\Windows\\System32\\net.exe", "IpAddress": "198.51.100.23"}

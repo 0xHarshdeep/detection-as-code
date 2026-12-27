@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "sed", "a0": "sed", "a1": "-i", "a2": "s/#PermitRootLogin/PermitRootLogin yes/ /etc/ssh/sshd_config", "key": "exec"}

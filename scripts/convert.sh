@@ -25,6 +25,10 @@ while IFS= read -r -d '' rule; do
     if [ "$target" = "kusto" ]; then
       if grep -q '^  service: security$' "$rule"; then
         pipeline_arg="-p pipelines/sentinel_windows_security.yml"
+      elif grep -q '^  product: aws$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_aws_cloudtrail.yml"
+      elif grep -q '^  service: directory-service$' "$rule"; then
+        pipeline_arg="-p pipelines/sentinel_windows_directory.yml"
       elif grep -q '^  service: auditd$\|^  product: linux$' "$rule"; then
         pipeline_arg="-p pipelines/sentinel_linux_auditd.yml"
       elif grep -q '^  product: zeek$' "$rule"; then

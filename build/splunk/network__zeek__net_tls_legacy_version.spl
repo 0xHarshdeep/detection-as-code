@@ -1,0 +1,1 @@
+version IN ("TLSv10", "TLSv11", "SSLv3")

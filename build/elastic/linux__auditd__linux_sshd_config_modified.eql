@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "tee", "cp", "mv", "sed")) and (a1:"*/etc/ssh/sshd_config*" or a2:"*/etc/ssh/sshd_config*")

@@ -1,0 +1,1 @@
+{"EventID": 4728, "MemberName": "CN=Backdoor,CN=Users,DC=corp,DC=example", "TargetUserName": "Domain Admins", "SubjectUserName": "admin", "SubjectDomainName": "CORP"}

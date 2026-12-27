@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "zsh")) and (a2 contains "history -c" or a2 contains "unset HISTFILE" or a2 contains "HISTSIZE=0" or a2 contains "> ~/.bash_history" or a2 contains "> /home/")

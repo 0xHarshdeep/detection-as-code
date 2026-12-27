@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("curl", "wget") a1 IN ("*/tmp/*", "*/dev/shm/*") OR a2 IN ("*/tmp/*", "*/dev/shm/*")

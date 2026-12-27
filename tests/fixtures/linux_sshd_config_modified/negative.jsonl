@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "cat", "a0": "cat", "a1": "/etc/ssh/sshd_config", "key": "exec"}

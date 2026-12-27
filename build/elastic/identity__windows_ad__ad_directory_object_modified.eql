@@ -1,0 +1,1 @@
+any where event.code:"5136" and (winlog.event_data.ObjectDN like~ ("*CN=AdminSDHolder*", "*CN=Policies,CN=System*", "*CN=Domain Admins*"))

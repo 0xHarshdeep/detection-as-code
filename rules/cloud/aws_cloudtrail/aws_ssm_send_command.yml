@@ -1,0 +1,22 @@
+title: AWS SSM Send Command
+id: 7d4b0f6c-8e2a-4c3b-9f5d-0a1b2c3d4e54
+status: experimental
+description: Detects AWS Systems Manager SendCommand calls that execute shell commands on EC2 instances.
+references:
+  - https://attack.mitre.org/techniques/T1059/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'ssm.amazonaws.com'
+    eventName: 'SendCommand'
+  condition: selection
+level: medium
+falsepositives:
+  - Patch management and fleet management automation

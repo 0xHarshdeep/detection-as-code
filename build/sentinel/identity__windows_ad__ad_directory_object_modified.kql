@@ -1,0 +1,2 @@
+WindowsEvent
+| where EventID == 5136 and (ObjectDN contains "CN=AdminSDHolder" or ObjectDN contains "CN=Policies,CN=System" or ObjectDN contains "CN=Domain Admins")

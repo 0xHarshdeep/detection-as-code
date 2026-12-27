@@ -1,0 +1,1 @@
+{"EventID": 5136, "ObjectDN": "CN=AdminSDHolder,CN=System,DC=corp,DC=example", "AttributeLDAPDisplayName": "ntSecurityDescriptor", "OperationType": "%%14674", "SubjectUserName": "admin", "SubjectDomainName": "CORP"}

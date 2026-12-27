@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "tee", "cp", "mv", "sed") a1="*/etc/ssh/sshd_config*" OR a2="*/etc/ssh/sshd_config*"

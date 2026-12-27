@@ -1,0 +1,25 @@
+title: Sensitive Directory Object Modified
+id: 5e9c1a7d-2f6b-4c8e-9a0d-4b5c6d7e8f95
+status: experimental
+description: Detects modifications to sensitive AD objects such as AdminSDHolder or domain policy containers.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: directory-service
+detection:
+  selection:
+    EventID: 5136
+    ObjectDN|contains:
+      - 'CN=AdminSDHolder'
+      - 'CN=Policies,CN=System'
+      - 'CN=Domain Admins'
+  condition: selection
+level: medium
+falsepositives:
+  - Group Policy and AD administration tooling

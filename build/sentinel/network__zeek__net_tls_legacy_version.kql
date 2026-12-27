@@ -1,0 +1,2 @@
+ZeekSSL_CL
+| where version in~ ("TLSv10", "TLSv11", "SSLv3")

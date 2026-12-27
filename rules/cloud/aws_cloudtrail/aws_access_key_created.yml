@@ -1,0 +1,22 @@
+title: AWS Access Key Created
+id: 8a5e1c7f-9b3d-4f4e-8c6a-1d2e3f4a5b65
+status: experimental
+description: Detects creation of long-term IAM access keys, a persistence mechanism.
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName: 'CreateAccessKey'
+  condition: selection
+level: medium
+falsepositives:
+  - Onboarding automation and break-glass key rotation

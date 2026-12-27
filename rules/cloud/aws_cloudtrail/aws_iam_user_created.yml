@@ -1,0 +1,22 @@
+title: AWS IAM User Created
+id: 9b6f2d8a-0c4e-4a5f-9d7b-2e3f4a5b6c76
+status: experimental
+description: Detects creation of new IAM users.
+references:
+  - https://attack.mitre.org/techniques/T1136/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1136.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName: 'CreateUser'
+  condition: selection
+level: medium
+falsepositives:
+  - Identity lifecycle automation

@@ -1,0 +1,1 @@
+eventSource="s3.amazonaws.com" eventName="PutBucketAcl" "requestParameters.x-amz-acl" IN ("public-read", "public-read-write")

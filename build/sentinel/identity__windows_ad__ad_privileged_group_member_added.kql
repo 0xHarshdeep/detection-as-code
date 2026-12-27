@@ -1,0 +1,2 @@
+SecurityEvent
+| where (EventID in~ ("4728", "4732")) and (TargetUserName in~ ("Domain Admins", "Enterprise Admins", "Administrators", "Schema Admins"))

@@ -1,0 +1,1 @@
+any where (conn_state like~ ("SF", "S1")) and duration > 300 and orig_bytes < 500

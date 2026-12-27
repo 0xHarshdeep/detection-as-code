@@ -19,7 +19,9 @@ detection:
     query|re: '^([A-Za-z0-9_-]{30,}\.){2,}[A-Za-z0-9_-]+\.'
   selection_long:
     query|re: '[A-Za-z0-9_-]{50,}\.'
-  condition: selection_resp and (selection_len or selection_long)
+  filter_known_cdn:
+    query|endswith: '.cdn.example-provider.com'
+  condition: selection_resp and (selection_len or selection_long) and not filter_known_cdn
 level: medium
 falsepositives:
   - Known SaaS and CDN wildcard domains with long labels

@@ -1,0 +1,23 @@
+title: AWS Security Group Opened to Internet
+id: 6c3a9e5b-7d1f-4b2a-8e4c-9f0a1b2c3d43
+status: experimental
+description: Detects security group ingress rules allowing traffic from 0.0.0.0/0.
+references:
+  - https://attack.mitre.org/techniques/T1686/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1686.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'ec2.amazonaws.com'
+    eventName: 'AuthorizeSecurityGroupIngress'
+    requestParameters.cidrIp: '0.0.0.0/0'
+  condition: selection
+level: medium
+falsepositives:
+  - Public-facing load balancers and bastions opened from the corporate range by mistake

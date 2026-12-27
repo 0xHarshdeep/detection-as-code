@@ -1,0 +1,23 @@
+title: AWS S3 Bucket Policy Made Public
+id: 5b2f8d4a-6c0e-4a1f-9d3b-8e9f0a1b2c32
+status: experimental
+description: Detects PutBucketPolicy calls whose policy allows Principal "*".
+references:
+  - https://attack.mitre.org/techniques/T1530/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.collection
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 's3.amazonaws.com'
+    eventName: 'PutBucketPolicy'
+    requestParameters.policy|re: '"Principal"\s*:\s*"\*"'
+  condition: selection
+level: high
+falsepositives:
+  - Public static asset buckets

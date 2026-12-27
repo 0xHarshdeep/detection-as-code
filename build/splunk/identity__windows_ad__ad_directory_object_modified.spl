@@ -1,0 +1,1 @@
+EventCode=5136 ObjectDN IN ("*CN=AdminSDHolder*", "*CN=Policies,CN=System*", "*CN=Domain Admins*")

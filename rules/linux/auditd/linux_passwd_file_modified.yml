@@ -1,0 +1,32 @@
+title: Local Passwd File Modified
+id: 8e4a6c0b-5d9f-4a2e-9c6b-7e8f9a0b1c30
+status: experimental
+description: Detects shell writes to /etc/passwd, used to add a privileged local account entry.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_shell:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'tee'
+      - 'cp'
+      - 'mv'
+  selection_write_a1:
+    a1|contains: '/etc/passwd'
+  selection_write_a2:
+    a2|contains: '/etc/passwd'
+  condition: selection_type and selection_shell and (selection_write_a1 or selection_write_a2)
+level: medium
+falsepositives:
+  - Configuration management or package installation editing /etc/passwd

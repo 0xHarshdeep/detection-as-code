@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "history -c && unset HISTFILE", "key": "exec"}

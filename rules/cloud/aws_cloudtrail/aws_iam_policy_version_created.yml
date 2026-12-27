@@ -1,0 +1,23 @@
+title: AWS IAM Policy Version Created
+id: 1d8b4f0c-2e6a-4c7b-9f9d-4a5b6c7d8e98
+status: experimental
+description: Detects new IAM policy versions set as default, which can backdoor permissions.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName: 'CreatePolicyVersion'
+    requestParameters.setAsDefault: 'true'
+  condition: selection
+level: high
+falsepositives:
+  - Infrastructure-as-code rotating policy definitions

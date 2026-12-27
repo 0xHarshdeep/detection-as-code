@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "zsh")) and (a2 like~ ("*history -c*", "*unset HISTFILE*", "*HISTSIZE=0*", "*> ~/.bash_history*", "*> /home/*"))

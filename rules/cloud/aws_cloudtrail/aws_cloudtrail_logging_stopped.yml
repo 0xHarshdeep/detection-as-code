@@ -1,0 +1,24 @@
+title: AWS CloudTrail Logging Stopped
+id: 2e9c5a1d-3f7b-4d8c-8a0e-5b6c7d8e9f09
+status: experimental
+description: Detects StopLogging calls disabling a CloudTrail trail.
+references:
+  - https://attack.mitre.org/techniques/T1685/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'cloudtrail.amazonaws.com'
+    eventName: 'StopLogging'
+  filter_errors:
+    errorCode: 'AccessDenied'
+  condition: selection and not filter_errors
+level: high
+falsepositives:
+  - Decommissioning trails during account cleanup (rare, requires change ticket)

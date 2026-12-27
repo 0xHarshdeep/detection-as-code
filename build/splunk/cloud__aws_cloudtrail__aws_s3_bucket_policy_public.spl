@@ -1,0 +1,1 @@
+eventSource="s3.amazonaws.com" eventName="PutBucketPolicy" requestParameters.policy IN ("*\"Principal\": \"*\"*", "*\"Principal\":\"*\"*")

@@ -20,7 +20,9 @@ detection:
       - 'urlcache'
       - '-decode'
       - '-decodehex'
-  condition: selection_img and selection_cmd
+  filter_verifystatus:
+    CommandLine|contains: '-verifystatus'
+  condition: selection_img and selection_cmd and not filter_verifystatus
 level: high
 falsepositives:
   - Certificate management scripts using certutil urlcache

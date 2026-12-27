@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where (eventSource =~ "ec2.amazonaws.com" and eventName =~ "RunInstances") and (not(errorCode contains "UnauthorizedOperation"))

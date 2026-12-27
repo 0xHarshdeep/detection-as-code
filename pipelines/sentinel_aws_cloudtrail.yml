@@ -1,0 +1,29 @@
+name: Sentinel AWS CloudTrail table
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: aws_cloudtrail_table
+    type: set_state
+    key: query_table
+    val: AWSCloudTrail
+  # CloudTrail logs nest request parameters as JSON objects; the Kusto backend
+  # quotes dotted names, so surface the fields rules use as flat columns.
+  - id: aws_cloudtrail_fields
+    type: field_name_mapping
+    mapping:
+      requestParameters.policy: requestParameters_policy
+      requestParameters.policyArn: requestParameters_policyArn
+      requestParameters.x-amz-acl: requestParameters_x_amz_acl
+      requestParameters.cidrIp: requestParameters_cidrIp
+      requestParameters.setAsDefault: requestParameters_setAsDefault
+      requestParameters.userName: requestParameters_userName
+      additionalEventData.MFAUsed: additionalEventData_MFAUsed
+      responseElements.ConsoleLogin: responseElements_ConsoleLogin
+postprocessing:
+  - type: simple_template
+    template: "AWSCloudTrail\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: aws
+        service: cloudtrail

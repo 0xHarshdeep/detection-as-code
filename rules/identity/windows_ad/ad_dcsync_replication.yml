@@ -1,0 +1,25 @@
+title: DCSync Replication Request
+id: 3c7a9e5b-0d4f-4a6c-9e8b-2f3a4b5c6d73
+status: experimental
+description: Detects directory service access (4662) requesting domain replication rights, indicative of DCSync.
+references:
+  - https://attack.mitre.org/techniques/T1003/006/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.credential-access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ab-9c07-11d1-f79f-00c04fc2dcd2'
+  condition: selection
+level: critical
+falsepositives:
+  - Domain controllers and Azure AD Connect sync accounts performing legitimate replication

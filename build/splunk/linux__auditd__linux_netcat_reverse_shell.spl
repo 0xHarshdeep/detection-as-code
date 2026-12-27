@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("nc", "ncat", "netcat", "socat") a1 IN ("*-e *", "*-c *", "*EXEC:*") OR a2 IN ("*/bin/bash*", "*/bin/sh*")

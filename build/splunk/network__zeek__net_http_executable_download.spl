@@ -1,0 +1,1 @@
+method="GET" uri IN ("*.exe", "*.dll", "*.ps1", "*.bat", "*.scr", "*.vbs", "*.msi", "*.jar") NOT (host IN ("*.microsoft.com", "*.windowsupdate.com", "*.apple.com"))

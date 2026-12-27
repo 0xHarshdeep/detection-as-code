@@ -1,0 +1,1 @@
+any where version like~ ("TLSv10", "TLSv11", "SSLv3")

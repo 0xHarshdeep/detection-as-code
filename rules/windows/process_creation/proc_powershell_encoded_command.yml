@@ -22,7 +22,13 @@ detection:
       - '-encodedcommand'
       - '-enc '
       - '-encoded '
-  condition: selection_img and selection_flag
+  filter_mgmt:
+    ParentImage|endswith:
+      - '\CcmExec.exe'
+      - '\IntuneManagementExtension.exe'
+    User: 'NT AUTHORITY\SYSTEM'
+  condition: selection_img and selection_flag and not filter_mgmt
 level: high
 falsepositives:
   - Management tooling deploying base64 encoded scripts
+  - Only SCCM/Intune agent encoded commands run as SYSTEM are excluded

@@ -1,0 +1,28 @@
+title: Zeek HTTP on Non Standard Port
+id: 2c8e0a4f-9b3d-4e6c-9a0f-1c2d3e4f5a74
+status: experimental
+description: Detects HTTP traffic observed on uncommon ports, often used for C2 or proxy bypass.
+references:
+  - https://attack.mitre.org/techniques/T1571/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1571
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection_service:
+    service: 'http'
+  selection_ports:
+    id.resp_p:
+      - 4444
+      - 5555
+      - 8000
+      - 8888
+      - 9001
+  condition: selection_service and selection_ports
+level: medium
+falsepositives:
+  - Admin panels and development servers on alternate ports

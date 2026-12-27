@@ -1,0 +1,36 @@
+title: Netcat Reverse Shell Execution
+id: 7d3f5b9a-4c8e-4f1d-8b5a-6d7e8f9a0b29
+status: experimental
+description: Detects netcat or socat launched with an execute flag or shell redirection, typical of a reverse shell.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'nc'
+      - 'ncat'
+      - 'netcat'
+      - 'socat'
+  selection_exec:
+    a1|contains:
+      - '-e '
+      - '-c '
+      - 'EXEC:'
+  selection_shell:
+    a2|contains:
+      - '/bin/bash'
+      - '/bin/sh'
+  condition: selection_type and selection_cmd and (selection_exec or selection_shell)
+level: high
+falsepositives:
+  - Legitimate remote administration or port-forwarding scripts

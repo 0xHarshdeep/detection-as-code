@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("bash", "sh", "tee", "cp", "mv", "sed")) and (a1 contains "/etc/ssh/sshd_config" or a2 contains "/etc/ssh/sshd_config")

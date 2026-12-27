@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where eventSource =~ "iam.amazonaws.com" and (eventName in~ ("DeactivateMFADevice", "DeleteVirtualMFADevice"))

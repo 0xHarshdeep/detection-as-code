@@ -1,0 +1,26 @@
+title: Zeek Outbound SMB to External Host
+id: 3d9f1b5a-0c4e-4f7d-8b1a-2d3e4f5a6b85
+status: experimental
+description: Detects SMB connections from internal hosts to external addresses, which may indicate data theft or lateral movement.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection_service:
+    service: 'smb'
+  filter_private:
+    id.resp_h|startswith:
+      - '10.'
+      - '192.168.'
+      - '172.16.'
+  condition: selection_service and not filter_private
+level: medium
+falsepositives:
+  - Branch office VPN or cloud file shares reached over the internet

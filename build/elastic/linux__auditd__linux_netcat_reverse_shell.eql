@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("nc", "ncat", "netcat", "socat")) and ((a1 like~ ("*-e *", "*-c *", "*EXEC:*")) or (a2 like~ ("*/bin/bash*", "*/bin/sh*")))

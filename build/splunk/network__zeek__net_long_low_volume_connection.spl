@@ -1,0 +1,1 @@
+conn_state IN ("SF", "S1") duration>300 orig_bytes<500

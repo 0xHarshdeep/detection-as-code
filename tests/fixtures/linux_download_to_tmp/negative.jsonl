@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "curl", "a0": "curl", "a1": "-o", "a2": "/opt/tools/pkg.tar.gz", "key": "exec"}

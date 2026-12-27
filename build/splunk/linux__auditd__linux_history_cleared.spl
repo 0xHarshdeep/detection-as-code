@@ -1,0 +1,1 @@
+type="EXECVE" comm IN ("bash", "sh", "zsh") a2 IN ("*history -c*", "*unset HISTFILE*", "*HISTSIZE=0*", "*> ~/.bash_history*", "*> /home/*")

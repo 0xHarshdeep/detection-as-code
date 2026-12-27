@@ -1,0 +1,1 @@
+{"version": "TLSv10", "server_name": "legacy.example", "validation_status": "ok", "cipher": "TLS_RSA_WITH_AES_128_CBC_SHA"}

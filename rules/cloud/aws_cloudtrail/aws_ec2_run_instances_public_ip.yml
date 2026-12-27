@@ -1,0 +1,24 @@
+title: AWS EC2 Instance Launched
+id: 9f6d2b8e-0a4c-4e5d-9b7f-2c3d4e5f6a76
+status: experimental
+description: Detects EC2 RunInstances calls; pair with a public-IP or unusual-instance-type condition in the SIEM to flag cryptomining staging.
+references:
+  - https://attack.mitre.org/techniques/T1578/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1578.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'ec2.amazonaws.com'
+    eventName: 'RunInstances'
+  filter_errors:
+    errorCode|contains: 'UnauthorizedOperation'
+  condition: selection and not filter_errors
+level: medium
+falsepositives:
+  - Autoscaling and CI runners provisioning instances

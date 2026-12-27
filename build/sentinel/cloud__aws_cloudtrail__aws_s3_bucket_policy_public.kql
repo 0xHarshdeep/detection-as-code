@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where eventSource =~ "s3.amazonaws.com" and eventName =~ "PutBucketPolicy" and (('requestParameters.policy' contains "\"Principal\": \"" and 'requestParameters.policy' contains "\"") or ('requestParameters.policy' contains "\"Principal\":\"" and 'requestParameters.policy' contains "\""))

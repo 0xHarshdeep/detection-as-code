@@ -1,1 +1,2 @@
 {"ts": 1700000003.0, "id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.53", "id.resp_p": 53, "query": "www.example.com", "qtype_name": "A", "rcode_name": "NOERROR"}
+{"ts": 1700000004.0, "id.orig_h": "10.0.0.5", "id.resp_h": "203.0.113.53", "id.resp_p": 53, "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.cdn.example-provider.com", "qtype_name": "A", "rcode_name": "NOERROR"}

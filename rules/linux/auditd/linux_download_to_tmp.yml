@@ -1,0 +1,33 @@
+title: Download to Temp or Dev Shm
+id: 9f5b7d1c-6e0a-4b3f-8d7c-8f9a0b1c2d41
+status: experimental
+description: Detects curl or wget writing a downloaded file into /tmp or /dev/shm.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_cmd:
+    comm:
+      - 'curl'
+      - 'wget'
+  selection_dest:
+    a1|contains:
+      - '/tmp/'
+      - '/dev/shm/'
+  selection_dest_alt:
+    a2|contains:
+      - '/tmp/'
+      - '/dev/shm/'
+  condition: selection_type and selection_cmd and (selection_dest or selection_dest_alt)
+level: medium
+falsepositives:
+  - Installers, package build scripts and health checks staging files in /tmp

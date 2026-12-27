@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where eventSource =~ "s3.amazonaws.com" and eventName =~ "PutBucketAcl" and ('requestParameters.x-amz-acl' in~ ("public-read", "public-read-write"))

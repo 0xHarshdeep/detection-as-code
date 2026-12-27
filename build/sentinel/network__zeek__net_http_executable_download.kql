@@ -1,0 +1,2 @@
+ZeekHTTP_CL
+| where (method =~ "GET" and (uri endswith ".exe" or uri endswith ".dll" or uri endswith ".ps1" or uri endswith ".bat" or uri endswith ".scr" or uri endswith ".vbs" or uri endswith ".msi" or uri endswith ".jar")) and (not((host endswith ".microsoft.com" or host endswith ".windowsupdate.com" or host endswith ".apple.com")))

@@ -1,0 +1,24 @@
+title: AWS CloudTrail Trail Deleted
+id: 3f0d6b2e-4a8c-4e9d-9b1f-6c7d8e9f0a10
+status: experimental
+description: Detects deletion of a CloudTrail trail.
+references:
+  - https://attack.mitre.org/techniques/T1685/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'cloudtrail.amazonaws.com'
+    eventName: 'DeleteTrail'
+  filter_errors:
+    errorCode: 'AccessDenied'
+  condition: selection and not filter_errors
+level: high
+falsepositives:
+  - Decommissioning legacy trails

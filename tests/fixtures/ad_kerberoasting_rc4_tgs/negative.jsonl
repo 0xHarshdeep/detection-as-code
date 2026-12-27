@@ -1,0 +1,2 @@
+{"EventID": 4769, "TargetUserName": "svc_sql@corp.example", "ServiceName": "MSSQLSvc/db01.corp.example:1433", "TicketEncryptionType": "0x12", "TicketOptions": "0x40810000", "IpAddress": "198.51.100.23", "Status": "0x0"}
+{"EventID": 4769, "TargetUserName": "DC01$@corp.example", "ServiceName": "DC01$", "TicketEncryptionType": "0x17", "TicketOptions": "0x40810000", "IpAddress": "198.51.100.23", "Status": "0x0"}

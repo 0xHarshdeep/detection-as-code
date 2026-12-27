@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("curl", "wget")) and ((a1 like~ ("*/tmp/*", "*/dev/shm/*")) or (a2 like~ ("*/tmp/*", "*/dev/shm/*")))

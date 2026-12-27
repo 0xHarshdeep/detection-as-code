@@ -1,0 +1,1 @@
+any where eventSource:"ssm.amazonaws.com" and eventName:"SendCommand"

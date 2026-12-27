@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where (eventSource =~ "cloudtrail.amazonaws.com" and eventName =~ "DeleteTrail") and (not(errorCode =~ "AccessDenied"))

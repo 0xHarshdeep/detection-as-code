@@ -1,0 +1,1 @@
+{"version": "TLSv13", "server_name": "www.example.com", "validation_status": "ok", "cipher": "TLS_AES_128_GCM_SHA256"}

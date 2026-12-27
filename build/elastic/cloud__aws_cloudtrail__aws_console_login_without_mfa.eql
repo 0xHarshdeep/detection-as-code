@@ -1,0 +1,1 @@
+any where eventSource:"signin.amazonaws.com" and eventName:"ConsoleLogin" and additionalEventData.MFAUsed:"No"

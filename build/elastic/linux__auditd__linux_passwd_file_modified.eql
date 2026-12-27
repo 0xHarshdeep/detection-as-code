@@ -1,0 +1,1 @@
+any where type:"EXECVE" and (comm like~ ("bash", "sh", "tee", "cp", "mv")) and (a1:"*/etc/passwd*" or a2:"*/etc/passwd*")

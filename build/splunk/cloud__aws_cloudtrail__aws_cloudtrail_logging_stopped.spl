@@ -1,0 +1,1 @@
+eventSource="cloudtrail.amazonaws.com" eventName="StopLogging" NOT errorCode="AccessDenied"

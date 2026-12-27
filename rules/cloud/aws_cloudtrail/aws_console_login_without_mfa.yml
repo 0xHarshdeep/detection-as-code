@@ -1,0 +1,23 @@
+title: AWS Console Login Without MFA
+id: 6e3c9a5d-7f1b-4d2c-8a4e-9b0c1d2e3f43
+status: experimental
+description: Detects successful AWS Management Console logins where MFA was not used.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.initial-access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'signin.amazonaws.com'
+    eventName: 'ConsoleLogin'
+    additionalEventData.MFAUsed: 'No'
+  condition: selection
+level: medium
+falsepositives:
+  - Break-glass accounts without MFA during setup (accepted risk in tuning log)

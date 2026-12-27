@@ -1,0 +1,27 @@
+title: Zeek Long Low Volume Connection
+id: 4e0a2c6b-1d5f-4a8e-9c2b-3e4f5a6b7c96
+status: experimental
+description: Detects long-lived connections transferring very little data, a possible C2 beacon or idle tunnel.
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection_state:
+    conn_state:
+      - 'SF'
+      - 'S1'
+  selection_duration:
+    duration|gt: 300
+  selection_bytes:
+    orig_bytes|lt: 500
+  condition: selection_state and selection_duration and selection_bytes
+level: low
+falsepositives:
+  - WebSocket connections, SSH keepalives and long-polling services

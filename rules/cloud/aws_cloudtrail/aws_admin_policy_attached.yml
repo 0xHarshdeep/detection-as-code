@@ -1,0 +1,27 @@
+title: AWS Administrator Policy Attached
+id: 0c7a3e9b-1d5f-4b6a-8e8c-3f4a5b6c7d87
+status: experimental
+description: Detects attaching an administrator managed policy to a user, role or group.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_event:
+    eventSource: 'iam.amazonaws.com'
+    eventName:
+      - 'AttachUserPolicy'
+      - 'AttachRolePolicy'
+      - 'AttachGroupPolicy'
+  selection_policy:
+    requestParameters.policyArn|contains: 'AdministratorAccess'
+  condition: selection_event and selection_policy
+level: high
+falsepositives:
+  - Privileged access management workflows granting admin temporarily

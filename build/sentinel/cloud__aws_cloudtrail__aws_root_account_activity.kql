@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where 'userIdentity.type' =~ "Root"

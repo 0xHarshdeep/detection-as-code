@@ -1,0 +1,2 @@
+LinuxAuditd_CL
+| where type =~ "EXECVE" and (comm in~ ("curl", "wget")) and ((a1 contains "/tmp/" or a1 contains "/dev/shm/") or (a2 contains "/tmp/" or a2 contains "/dev/shm/"))

@@ -1,0 +1,33 @@
+title: Shell History Cleared
+id: 6c2e4a8f-3b7d-4e0c-9a4f-5c6d7e8f9a18
+status: experimental
+description: Detects attempts to clear the shell history file or unset history variables to cover tracks.
+references:
+  - https://attack.mitre.org/techniques/T1070/003/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1070.003
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_type:
+    type: 'EXECVE'
+  selection_shell:
+    comm:
+      - 'bash'
+      - 'sh'
+      - 'zsh'
+  selection_clear:
+    a2|contains:
+      - 'history -c'
+      - 'unset HISTFILE'
+      - 'HISTSIZE=0'
+      - '> ~/.bash_history'
+      - '> /home/'
+  condition: selection_type and selection_shell and selection_clear
+level: medium
+falsepositives:
+  - Users or scripts clearing history intentionally in shared environments

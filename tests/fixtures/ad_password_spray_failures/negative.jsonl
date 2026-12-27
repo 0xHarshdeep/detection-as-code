@@ -1,0 +1,2 @@
+{"EventID": 4771, "TargetUserName": "DC01$", "FailureCode": "0x18", "IpAddress": "198.51.100.23", "ServiceName": "krbtgt/CORP", "Status": "0x0"}
+{"EventID": 4771, "TargetUserName": "DC01$", "FailureCode": "0x6", "IpAddress": "198.51.100.23", "ServiceName": "krbtgt/CORP", "Status": "0x0"}

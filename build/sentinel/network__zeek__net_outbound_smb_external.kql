@@ -1,0 +1,2 @@
+ZeekConn_CL
+| where service =~ "smb" and (not((''id.resp_h'' startswith "10." or ''id.resp_h'' startswith "192.168." or ''id.resp_h'' startswith "172.16.")))
