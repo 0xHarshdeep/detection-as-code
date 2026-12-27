@@ -11,13 +11,13 @@ CI runs the same commands as `make all`: lint metadata, `sigma check`, convert, 
 ```
 $ python -m dettest rules/ tests/fixtures/
 FAIL rules/windows/security/sec_log_cleared.yml: rules/windows/security/sec_log_cleared.yml: unknown selection 'selectionn' in condition
-dettest: 1 of 51 rules failed.
+dettest: 1 of 84 rules failed.
 $ echo $?
 1
 ```
 
 `sigma check rules/` also fails on the missing selection (nonzero exit). Reverting the
-file returns `dettest: 51 rules passed (...)`.
+file returns `dettest: 84 rules passed (...)`.
 
 ## 2. Rule without fixtures
 
@@ -33,6 +33,39 @@ $ echo $?
 
 In the repo, `tests/test_library_contract.py::test_every_rule_has_positive_and_negative_fixture`
 also fails with the missing path.
+
+## 3. Missing positive fixture (Week 3 gate)
+
+`tests/fixtures/proc_certutil_download/positive.jsonl` removed:
+
+```
+$ python scripts/check_fixtures.py rules tests/fixtures
+MISSING FIXTURE: rules/windows/process_creation/proc_certutil_download.yml: tests/fixtures/proc_certutil_download/positive.jsonl
+Fixture check: 84 rules, 1 problems.
+$ echo $?
+1
+$ python -m dettest rules/ tests/fixtures/
+MISSING FIXTURE: rules/windows/process_creation/proc_certutil_download.yml (tests/fixtures/proc_certutil_download/positive.jsonl)
+dettest: 1 of 84 rules failed.
+$ echo $?
+1
+```
+
+## 4. Invalid ATT&CK tag (metadata gate)
+
+Tag changed to `attack.tXXXX` in the same rule:
+
+```
+$ python scripts/lint_metadata.py rules/
+rules/windows/process_creation/proc_certutil_download.yml: needs at least one attack.tXXXX[.YYY] tag
+rules/windows/process_creation/proc_certutil_download.yml: malformed attack tag 'attack.tXXXX'
+Metadata lint failed: 2 error(s) in 84 rules.
+$ echo $?
+1
+```
+
+`sigma check rules/` also exits 1 with `InvalidTagFormatIssue` and
+`InvalidATTACKTagIssue`. Reverting both changes returns 0 for every gate.
 
 ## New rule without fixtures in CI
 

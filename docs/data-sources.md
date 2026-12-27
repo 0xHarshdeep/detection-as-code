@@ -59,9 +59,48 @@ production data is committed. `README.md` points here for field schemas.
 - Fields used: `ts`, `id.orig_h`, `id.resp_h`, `id.resp_p`, `query`, `qtype_name`,
   `rcode_name`, `answers`, `method`, `host`, `uri`, `user_agent`, `request_body_len`,
   `status_code`, `service`, `proto`, `conn_state`, `orig_bytes`, `resp_bytes`,
-  `server_name`, `validation_status`, `issuer`, `subject`.
+  `duration`, `server_name`, `validation_status`, `version`, `issuer`, `subject`.
 - Tailored Sentinel pipeline: `pipelines/sentinel_zeek.yml` (`ZeekDns_CL`, `ZeekHTTP_CL`,
   `ZeekConn_CL`, `ZeekSSL_CL`).
+
+## Windows Security EVTX — identity / AD rules
+
+- Sigma logsource: `product: windows`, `service: security`
+- Origin: synthetic, shaped from Microsoft Learn event definitions for AD events 4648
+  (explicit credentials), 4662 (directory service access), 4738 (user account changed),
+  4768 (Kerberos TGT), 4769 (Kerberos service ticket), 4771 (pre-auth failed), plus the
+  existing 4625/4698/4720/4728/4732/1102 rules.
+- Fields used: see the Windows Security section above plus `TicketEncryptionType`,
+  `ServiceName`, `PreAuthType`, `Properties`, `FailureCode`, `TargetServerName`,
+  `TargetDomainName`, `UserAccountControl`, `TargetUserName`, `SubjectUserName`.
+- Tailored Sentinel pipeline: `pipelines/sentinel_windows_security.yml` (`SecurityEvent`).
+
+## Windows directory-service (5136)
+
+- Sigma logsource: `product: windows`, `service: directory-service`
+- Origin: synthetic, shaped from Microsoft Learn Directory Service Changes event 5136
+  (object modified under an AD partition).
+- Fields used: `EventID` (5136), `ObjectDN`, `ObjectClass`, `AttributeLDAPDisplayName`,
+  `OperationType`, `SubjectUserName`, `SubjectDomainName`.
+- Tailored Sentinel pipeline: `pipelines/sentinel_windows_directory.yml`
+  (`WindowsEvent` table; the Kusto backend has no built-in table for this log source).
+
+## AWS CloudTrail
+
+- Sigma logsource: `product: aws`, `service: cloudtrail`
+- Origin: synthetic, shaped from AWS CloudTrail record contents documentation and the
+  AWS docs example CloudTrail events; fixture events are trimmed to the fields each rule
+  reads plus a few context fields.
+- Fields used: `eventVersion`, `eventSource`, `eventName`, `awsRegion`, `sourceIPAddress`,
+  `userAgent`, `errorCode`, `userIdentity.type`, `userIdentity.arn`,
+  `userIdentity.accountId`, `requestParameters.policy`, `requestParameters.policyArn`,
+  `requestParameters.x-amz-acl`, `requestParameters.cidrIp`,
+  `requestParameters.setAsDefault`, `requestParameters.userName`,
+  `additionalEventData.MFAUsed`, `responseElements.ConsoleLogin`.
+- Tailored Sentinel pipeline: `pipelines/sentinel_aws_cloudtrail.yml`
+  (`AWSCloudTrail` table; maps dotted nested `requestParameters.*` /
+  `additionalEventData.*` names to flat columns because the Kusto backend quotes
+  dotted identifiers as string literals).
 
 ## Conversion pipelines and field names
 
@@ -77,6 +116,10 @@ production data is committed. `README.md` points here for field schemas.
   (`SecurityEvent`) for Kusto.
 - `linux` + `auditd` -> `pipelines/sentinel_linux_auditd.yml` (`LinuxAuditd_CL`) for Kusto.
 - `zeek` -> `pipelines/sentinel_zeek.yml` for Kusto.
+- `aws` + `cloudtrail` -> `pipelines/sentinel_aws_cloudtrail.yml` (`AWSCloudTrail`) for
+  Kusto.
+- `windows` + `service: directory-service` -> `pipelines/sentinel_windows_directory.yml`
+  (`WindowsEvent`) for Kusto.
 
 Details of the pinned pySigma/sigma-cli versions and observed deviations are in the main
 `README.md` and `docs/sigma-targets.txt`.
