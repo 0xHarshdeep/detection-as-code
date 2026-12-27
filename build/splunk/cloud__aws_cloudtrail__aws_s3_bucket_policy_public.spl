@@ -1,1 +1,2 @@
-eventSource="s3.amazonaws.com" eventName="PutBucketPolicy" requestParameters.policy IN ("*\"Principal\": \"*\"*", "*\"Principal\":\"*\"*")
+eventSource="s3.amazonaws.com" eventName="PutBucketPolicy"
+| regex requestParameters.policy="\"Principal\"\\s*:\\s*\"\\*\""

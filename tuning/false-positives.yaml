@@ -1,0 +1,83 @@
+version: 1
+entries:
+  - id: fp-0001
+    date: 2026-12-27
+    rule_file: rules/windows/process_creation/proc_certutil_download.yml
+    rule_id: 2f6b9c1a-4d7e-4a2b-8f3c-1e5a7b9c0d22
+    alert_example: >
+      certutil.exe -urlcache -verifystatus http://crl.example.com/ca.crl
+    environment: "Windows lab VM; scheduled certificate revocation checks"
+    root_cause: "certutil -verifystatus touches the URL cache for CRL checks without downloading a payload"
+    false_positive_type: benign_admin_tool
+    tuning_action: >
+      Added filter_verifystatus (CommandLine contains -verifystatus) and a negative
+      fixture for the CRL check command.
+    change: "commit ad54d78"
+    negative_fixture_added: tests/fixtures/proc_certutil_download/negative.jsonl
+    status: closed
+    reviewer: self
+  - id: fp-0002
+    date: 2026-12-27
+    rule_file: rules/windows/process_creation/proc_powershell_encoded_command.yml
+    rule_id: 6a8de1a2-3f2b-4c9e-9a1d-7b5c2e4f8a10
+    alert_example: >
+      powershell.exe -NoProfile -enc SQBFAFgA
+    environment: "Endpoint management agent running as SYSTEM on managed hosts"
+    root_cause: "SCCM and Intune agents pass encoded commands by design"
+    false_positive_type: management_tooling
+    tuning_action: >
+      Added narrow filter_mgmt for ParentImage CcmExec.exe or
+      IntuneManagementExtension.exe AND User NT AUTHORITY\SYSTEM, plus a negative
+      fixture. User-launched encoded PowerShell still alerts.
+    change: "commit ad54d78"
+    negative_fixture_added: tests/fixtures/proc_powershell_encoded_command/negative.jsonl
+    status: closed
+    reviewer: self
+  - id: fp-0003
+    date: 2026-12-27
+    rule_file: rules/network/zeek/net_dns_long_subdomain_query.yml
+    rule_id: 6d2b8f4c-7e9a-4c1b-8d3e-5a6b7c8d9e01
+    alert_example: >
+      query: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.cdn.example-provider.com
+    environment: "Zeek DNS log; CDN CNAME records introduce long labels"
+    root_cause: "Crude length threshold fires on benign CDN hostnames"
+    false_positive_type: benign_infrastructure
+    tuning_action: >
+      Added filter_known_cdn (query ends with .cdn.example-provider.com) and a negative
+      fixture; kept the length heuristic for all other domains.
+    change: "commit ad54d78"
+    negative_fixture_added: tests/fixtures/net_dns_long_subdomain_query/negative.jsonl
+    status: closed
+    reviewer: self
+  - id: fp-0004
+    date: 2026-12-27
+    rule_file: rules/cloud/aws_cloudtrail/aws_console_login_without_mfa.yml
+    rule_id: 6e3c9a5d-7f1b-4d2c-8a4e-9b0c1d2e3f43
+    alert_example: >
+      ConsoleLogin from break-glass account with additionalEventData.MFAUsed = No
+    environment: "Study AWS account; root login used to create the first IAM user"
+    root_cause: "Root account has no MFA in the sandbox by design"
+    false_positive_type: expected_environment
+    tuning_action: >
+      No rule narrowing: root should never log in without MFA in production. Accepted
+      risk documented; negative fixture uses MFAUsed Yes.
+    change: "none (documented exception)"
+    negative_fixture_added: tests/fixtures/aws_console_login_without_mfa/negative.jsonl
+    status: accepted-risk
+    reviewer: self
+  - id: fp-0005
+    date: 2026-12-27
+    rule_file: rules/cloud/aws_cloudtrail/aws_secretsmanager_get_secret_value.yml
+    rule_id: 8e5c1a7d-9f3b-4d4c-8a6e-1b2c3d4e5f65
+    alert_example: >
+      GetSecretValue by application role at startup (one call per instance)
+    environment: "Study AWS account; app runtime reading its DB secret"
+    root_cause: "Single GetSecretValue is normal; only a per-user spike is suspicious"
+    false_positive_type: expected_application
+    tuning_action: >
+      Kept the rule and documented the SIEM threshold: alert on >=10 GetSecretValue calls
+      per user in 5 minutes. Added a negative fixture for AccessDeniedException.
+    change: "none (threshold documented in rule description)"
+    negative_fixture_added: tests/fixtures/aws_secretsmanager_get_secret_value/negative.jsonl
+    status: accepted-risk
+    reviewer: self

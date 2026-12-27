@@ -1,1 +1,1 @@
-Image="*\\certutil.exe" CommandLine IN ("*urlcache*", "*-decode*", "*-decodehex*")
+Image="*\\certutil.exe" CommandLine IN ("*urlcache*", "*-decode*", "*-decodehex*") NOT CommandLine="*-verifystatus*"

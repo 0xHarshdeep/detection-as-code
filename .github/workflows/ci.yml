@@ -1,6 +1,6 @@
 name: detection-ci
 
-"on":
+on:
   pull_request:
   push:
     branches: [main]
@@ -37,6 +37,15 @@ jobs:
         run: |
           python -m pytest tests/ -q
           python -m dettest rules/ tests/fixtures/ --verbose
+
+      - name: Check fixtures are present and not identical
+        run: python scripts/check_fixtures.py rules tests/fixtures
+
+      - name: Check tuning log references
+        run: python -m pytest tests/test_tuning_refs.py -q
+
+      - name: Check committed build is fresh
+        run: git diff --exit-code build/
 
       - name: Upload converted queries
         if: always()

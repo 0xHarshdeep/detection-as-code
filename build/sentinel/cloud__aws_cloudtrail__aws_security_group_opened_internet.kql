@@ -1,2 +1,2 @@
 AWSCloudTrail
-| where eventSource =~ "ec2.amazonaws.com" and eventName =~ "AuthorizeSecurityGroupIngress" and 'requestParameters.cidrIp' =~ "0.0.0.0/0"
+| where eventSource =~ "ec2.amazonaws.com" and eventName =~ "AuthorizeSecurityGroupIngress" and requestParameters_cidrIp =~ "0.0.0.0/0"

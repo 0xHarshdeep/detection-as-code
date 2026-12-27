@@ -1,2 +1,2 @@
 imProcessCreate
-| where TargetProcessName endswith "\\certutil.exe" and (TargetProcessCommandLine contains "urlcache" or TargetProcessCommandLine contains "-decode" or TargetProcessCommandLine contains "-decodehex")
+| where TargetProcessName endswith "\\certutil.exe" and (TargetProcessCommandLine contains "urlcache" or TargetProcessCommandLine contains "-decode" or TargetProcessCommandLine contains "-decodehex") and (not(TargetProcessCommandLine contains "-verifystatus"))

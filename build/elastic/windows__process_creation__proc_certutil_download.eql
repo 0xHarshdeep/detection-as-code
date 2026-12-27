@@ -1,1 +1,1 @@
-any where process.executable:"*\\certutil.exe" and (process.command_line like~ ("*urlcache*", "*-decode*", "*-decodehex*"))
+any where process.executable:"*\\certutil.exe" and (process.command_line like~ ("*urlcache*", "*-decode*", "*-decodehex*")) and (not process.command_line:"*-verifystatus*")

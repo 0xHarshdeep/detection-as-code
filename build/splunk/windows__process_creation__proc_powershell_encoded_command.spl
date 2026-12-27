@@ -1,1 +1,1 @@
-Image IN ("*\\powershell.exe", "*\\pwsh.exe") CommandLine IN ("*-encodedcommand*", "*-enc *", "*-encoded *")
+Image IN ("*\\powershell.exe", "*\\pwsh.exe") CommandLine IN ("*-encodedcommand*", "*-enc *", "*-encoded *") NOT (ParentImage IN ("*\\CcmExec.exe", "*\\IntuneManagementExtension.exe") User="NT AUTHORITY\\SYSTEM")

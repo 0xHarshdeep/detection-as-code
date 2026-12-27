@@ -1,2 +1,2 @@
 AWSCloudTrail
-| where eventSource =~ "iam.amazonaws.com" and eventName =~ "CreatePolicyVersion" and 'requestParameters.setAsDefault' =~ "true"
+| where eventSource =~ "iam.amazonaws.com" and eventName =~ "CreatePolicyVersion" and requestParameters_setAsDefault =~ "true"

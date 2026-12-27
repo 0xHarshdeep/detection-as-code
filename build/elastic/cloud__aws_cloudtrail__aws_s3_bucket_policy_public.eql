@@ -1,1 +1,1 @@
-any where eventSource:"s3.amazonaws.com" and eventName:"PutBucketPolicy" and (requestParameters.policy like~ ("*\"Principal\": \"*\"*", "*\"Principal\":\"*\"*"))
+any where eventSource:"s3.amazonaws.com" and eventName:"PutBucketPolicy" and requestParameters.policy regex~ ""Principal"\s*:\s*"\*""

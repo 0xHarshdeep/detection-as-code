@@ -1,2 +1,2 @@
 AWSCloudTrail
-| where (eventSource =~ "iam.amazonaws.com" and (eventName in~ ("AttachUserPolicy", "AttachRolePolicy", "AttachGroupPolicy"))) and 'requestParameters.policyArn' contains "AdministratorAccess"
+| where (eventSource =~ "iam.amazonaws.com" and (eventName in~ ("AttachUserPolicy", "AttachRolePolicy", "AttachGroupPolicy"))) and requestParameters_policyArn contains "AdministratorAccess"

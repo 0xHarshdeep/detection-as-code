@@ -1,1 +1,1 @@
-any where (process.executable like~ ("*\\powershell.exe", "*\\pwsh.exe")) and (process.command_line like~ ("*-encodedcommand*", "*-enc *", "*-encoded *"))
+any where (process.executable like~ ("*\\powershell.exe", "*\\pwsh.exe")) and (process.command_line like~ ("*-encodedcommand*", "*-enc *", "*-encoded *")) and (not ((process.parent.executable like~ ("*\\CcmExec.exe", "*\\IntuneManagementExtension.exe")) and user.name:"NT AUTHORITY\\SYSTEM"))
