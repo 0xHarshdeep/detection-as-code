@@ -1,0 +1,419 @@
+# Links rules to Atomic Red Team tests (https://github.com/redcanaryco/atomic-red-team).
+# Test names and GUIDs were taken from the upstream atomics/<T>/<T>.yaml files on
+# 2026-12-27; see atomic/lab-runbook.md before running anything.
+version: 1
+source: https://github.com/redcanaryco/atomic-red-team
+retrieved: 2026-12-27
+mappings:
+  - rule: rules/windows/process_creation/proc_powershell_encoded_command.yml
+    attack_technique: T1059.001
+    atomic_tests:
+      - id: 86a43bad-12e3-4e85-b97c-4d5cf25b95c3
+        name: ATHPowerShellCommandLineParameter -EncodedCommand parameter variations
+    command_summary: "powershell.exe -EncodedCommand <base64> variants"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image powershell.exe with -EncodedCommand / -enc / -e in CommandLine"
+
+  - rule: rules/windows/process_creation/proc_certutil_download.yml
+    attack_technique: T1105
+    atomic_tests:
+      - id: dd3b61dd-7bbc-48cd-ab51-49ad1a776df0
+        name: certutil download (urlcache)
+    command_summary: "certutil -urlcache -split -f <url> <path>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image certutil.exe, CommandLine contains urlcache"
+
+  - rule: rules/windows/process_creation/proc_mshta_remote_hta.yml
+    attack_technique: T1218.005
+    atomic_tests:
+      - id: c4b97eeb-5249-4455-a607-59f95485cb45
+        name: Mshta Executes Remote HTML Application (HTA)
+        note: "The atomic downloads the HTA to a temp file then runs mshta on it; the rule needs an http(s) URL or script scheme on the mshta CommandLine, so run an atomic that passes a URL directly (e.g. 1483fab9) or adapt the command."
+      - id: 1483fab9-4f52-4217-a9ce-daa9d7747cae
+        name: Mshta executes JavaScript Scheme Fetch Remote Payload With GetObject
+    command_summary: "mshta <url-or-script-scheme>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image mshta.exe, CommandLine contains http(s):// or javascript:/vbscript:"
+
+  - rule: rules/windows/process_creation/proc_regsvr32_squiblydoo.yml
+    attack_technique: T1218.010
+    atomic_tests:
+      - id: c9d0c4ef-8a96-4794-a75b-3d3a5e6f2a36
+        name: Regsvr32 remote COM scriptlet execution
+    command_summary: "regsvr32.exe /s /u /i:http://... scrobj.dll"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image regsvr32.exe, CommandLine contains scrobj.dll or /i:http"
+
+  - rule: rules/windows/process_creation/proc_rundll32_suspicious.yml
+    attack_technique: T1218.011
+    atomic_tests:
+      - id: 57ba4ce9-ee7a-4f27-9928-3c70c489b59d
+        name: Rundll32 execute JavaScript Remote Payload With GetObject
+    command_summary: "rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \"..."
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image rundll32.exe, CommandLine contains javascript:"
+
+  - rule: rules/windows/process_creation/proc_wmic_process_call_create.yml
+    attack_technique: T1047
+    atomic_tests:
+      - id: b3bdfc91-b33e-4c6d-a5c8-d64bee0276b3
+        name: WMI Execute Local Process
+    command_summary: "wmic process call create <process>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image wmic.exe, CommandLine contains 'process call create'"
+
+  - rule: rules/windows/process_creation/proc_office_spawns_shell.yml
+    attack_technique: T1204.002
+    atomic_tests:
+      - id: 0330a5d2-a45a-4272-a9ee-e364411c4b18
+        name: Maldoc choice flags command execution
+        note: "Needs Microsoft Word and Invoke-MalDoc.ps1; the macro spawns cmd.exe from winword.exe, which is what the rule matches."
+    command_summary: "Word macro runs Shell(\"cmd.exe /c ...\")"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1 with ParentImage)"
+    expected_evidence: "ParentImage winword.exe/excel.exe/powerpnt.exe spawning cmd.exe/powershell.exe"
+
+  - rule: rules/windows/process_creation/proc_shadow_copy_deletion.yml
+    attack_technique: T1490
+    atomic_tests:
+      - id: 43819286-91a9-4369-90ed-d31fb4da2c01
+        name: Windows - Delete Volume Shadow Copies
+    command_summary: "vssadmin.exe delete shadows /all /quiet"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "CommandLine contains 'vssadmin delete shadows'"
+    safety: destructive
+
+  - rule: rules/windows/process_creation/proc_schtasks_create.yml
+    attack_technique: T1053.005
+    atomic_tests:
+      - id: 42f53695-ad4a-4546-abb6-7d837f644a71
+        name: Scheduled task Local
+    command_summary: "schtasks /Create /SC ONCE /TN spawn /TR <cmd> /ST <time>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image schtasks.exe, CommandLine contains /Create"
+
+  - rule: rules/windows/process_creation/proc_bitsadmin_transfer.yml
+    attack_technique: T1197
+    atomic_tests:
+      - id: 3c73d728-75fb-4180-a12f-6712864d7421
+        name: Bitsadmin Download (cmd)
+    command_summary: "bitsadmin.exe /transfer <job> /Download <url> <path>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image bitsadmin.exe with /transfer, or powershell Start-BitsTransfer"
+
+  - rule: rules/windows/process_creation/proc_reg_add_run_key.yml
+    attack_technique: T1547.001
+    atomic_tests:
+      - id: e55be3fd-3521-4610-9d1a-e210e42dcf05
+        name: Reg Key Run
+    command_summary: "reg add HKCU\\...\\CurrentVersion\\Run /v ... /d ..."
+    expected_logsource: "windows:registry_set (Sysmon EventID 13) and process_creation"
+    expected_evidence: "reg.exe CommandLine contains ' add ' and '\\CurrentVersion\\Run'"
+
+  - rule: rules/windows/registry_set/reg_run_key_persistence.yml
+    attack_technique: T1547.001
+    atomic_tests:
+      - id: e55be3fd-3521-4610-9d1a-e210e42dcf05
+        name: Reg Key Run
+    command_summary: "reg add HKCU\\...\\CurrentVersion\\Run /v ... /d ..."
+    expected_logsource: "windows:registry_set (Sysmon EventID 13)"
+    expected_evidence: "TargetObject contains \\CurrentVersion\\Run\\"
+
+  - rule: rules/windows/registry_set/reg_defender_tamper_registry.yml
+    attack_technique: T1685
+    atomic_tests:
+      - id: 1b3e0146-a1e5-4c5c-89fb-1bb2ffe8fc45
+        name: Tamper with Windows Defender Registry
+    command_summary: "Set-ItemProperty HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender DisableAntiSpyware 1"
+    expected_logsource: "windows:registry_set (Sysmon EventID 13)"
+    expected_evidence: "TargetObject under \\Windows Defender\\ with DisableAntiSpyware"
+
+  - rule: rules/windows/process_creation/proc_defender_preference_tamper.yml
+    attack_technique: T1685
+    atomic_tests:
+      - id: 6b8df440-51ec-4d53-bf83-899591c9b5d7
+        name: Tamper with Windows Defender ATP PowerShell
+    command_summary: "powershell Set-MpPreference -DisableRealtimeMonitoring 1 ..."
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "powershell.exe CommandLine with Add-MpPreference/Set-MpPreference and Disable*/Exclusion"
+
+  - rule: rules/windows/process_creation/proc_audit_policy_tampering.yml
+    attack_technique: T1685.001
+    atomic_tests:
+      - id: 5102a3a7-e2d7-4129-9e45-f483f2e0eea8
+        name: Impair Windows Audit Log Policy
+    command_summary: "auditpol /set /category:... /success:disable"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image auditpol.exe, CommandLine contains /set or /clear"
+
+  - rule: rules/windows/process_creation/proc_wevtutil_log_clear.yml
+    attack_technique: T1685.005
+    atomic_tests:
+      - id: e6abb60e-26b8-41da-8aae-0c35174b0967
+        name: Clear Logs
+    command_summary: "wevtutil cl <log>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image wevtutil.exe with ' cl ' and Security/System/Application"
+    safety: check_log_name
+
+  - rule: rules/windows/security/sec_log_cleared.yml
+    attack_technique: T1685.005
+    atomic_tests:
+      - id: e6abb60e-26b8-41da-8aae-0c35174b0967
+        name: Clear Logs
+    command_summary: "wevtutil cl Security"
+    expected_logsource: "windows:security (EventID 1102)"
+    expected_evidence: "EventID 1102 Audit log was cleared"
+
+  - rule: rules/windows/process_creation/proc_sc_create_service.yml
+    attack_technique: T1543.003
+    atomic_tests:
+      - id: 981e2942-e433-44e9-afc1-8c957a1496b6
+        name: Service Installation CMD
+    command_summary: "sc.exe create <name> binPath= <path>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image sc.exe, CommandLine contains create"
+
+  - rule: rules/windows/process_creation/proc_netsh_firewall_disable.yml
+    attack_technique: T1686.003
+    atomic_tests:
+      - id: 0ef45922-1cd8-4211-8595-3cb3bd87f5d8
+        name: Enable Firewall Rule Group via COM Object (HNetCfg.FwPolicy2)
+        note: "Enables rules via COM rather than netsh; the rule matches netsh advfirewall set ... off/disable, so this is a near-match test for firewall-rule visibility, not a direct trigger."
+    command_summary: "HNetCfg.FwPolicy2 EnableRuleGroup"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image netsh.exe with advfirewall and state off/disable"
+    safety: host_firewall
+
+  - rule: rules/windows/process_creation/proc_net_user_added.yml
+    attack_technique: T1136.001
+    atomic_tests:
+      - id: 6657864e-0323-4206-9344-ac9cd7265a4f
+        name: Create a new user in a command prompt
+    command_summary: "net user /add <user> <password>"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image net.exe, CommandLine contains ' user ' or ' localgroup administrators '"
+
+  - rule: rules/windows/process_access/lsass_memory_access.yml
+    attack_technique: T1003.001
+    atomic_tests:
+      - id: 0be2230c-9ab3-4ac2-8826-3199b9a0ebf8
+        name: Dump LSASS.exe Memory using ProcDump
+    command_summary: "procdump.exe -accepteula -ma lsass.exe <out>"
+    expected_logsource: "windows:process_access (Sysmon EventID 10)"
+    expected_evidence: "TargetImage lsass.exe with GrantedAccess 0x1010/0x1fffff/etc."
+
+  - rule: rules/identity/windows_ad/ad_kerberoasting_rc4_tgs.yml
+    attack_technique: T1558.003
+    atomic_tests:
+      - id: 3f987809-3681-43c8-bcd8-b3ff3a28533a
+        name: Request for service tickets
+    command_summary: "Invoke-Kerberoast"
+    expected_logsource: "windows:security (EventID 4769)"
+    expected_evidence: "4769 with TicketEncryptionType 0x17 and non-machine ServiceName"
+
+  - rule: rules/identity/windows_ad/ad_asrep_roasting.yml
+    attack_technique: T1558.004
+    atomic_tests:
+      - id: 615bd568-2859-41b5-9aed-61f6a88e48dd
+        name: Rubeus asreproast
+    command_summary: "Rubeus.exe asreproast /outfile:<file>"
+    expected_logsource: "windows:security (EventID 4768)"
+    expected_evidence: "4768 with PreAuthType 0 for a non-machine account"
+
+  - rule: rules/identity/windows_ad/ad_dcsync_replication.yml
+    attack_technique: T1003.006
+    atomic_tests:
+      - id: 129efd28-8497-4c87-a1b0-73b9a870ca3e
+        name: DCSync (Active Directory)
+    command_summary: "mimikatz lsadump::dcsync /domain:<domain> /user:<user>"
+    expected_logsource: "windows:security (EventID 4662)"
+    expected_evidence: "4662 with replication GUIDs in Properties"
+
+  - rule: rules/identity/windows_ad/ad_privileged_group_member_added.yml
+    attack_technique: T1098
+    atomic_tests:
+      - id: a55a22e9-a3d3-42ce-bd48-2653adb8f7a9
+        name: Domain Account and Group Manipulate
+    command_summary: "PowerShell Add-ADGroupMember / Set-ADAccountPassword"
+    expected_logsource: "windows:security (EventID 4728/4732)"
+    expected_evidence: "Member added to Domain Admins/Administrators"
+
+  - rule: rules/windows/process_creation/proc_msiexec_remote_msi.yml
+    attack_technique: T1218.007
+    atomic_tests:
+      - id: 44a4bedf-ffe3-452e-bee4-6925ab125662
+        name: Msiexec.exe - Execute Remote MSI file
+    command_summary: "msiexec.exe /q /i http://.../<file>.msi"
+    expected_logsource: "windows:process_creation (Sysmon EventID 1)"
+    expected_evidence: "Image msiexec.exe, CommandLine has /q /i and an http(s) URL"
+
+  - rule: rules/linux/auditd/linux_base64_decode_to_shell.yml
+    attack_technique: T1140
+    atomic_tests:
+      - id: 3a15c372-67c1-4430-ac8e-ec06d641ce4d
+        name: Linux Base64 Encoded Shebang in CLI
+    command_summary: "echo <b64> | base64 -d | bash"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "bash -c with 'base64 -d' and '| bash' in a2"
+
+  - rule: rules/linux/auditd/linux_crontab_modified.yml
+    attack_technique: T1053.003
+    atomic_tests:
+      - id: 435057fb-74b1-410e-9403-d81baf194f75
+        name: Cron - Replace crontab with referenced file
+      - id: 078e69eb-d9fb-450e-b9d0-2e118217c846
+        name: Cron - Add script to /etc/cron.d folder
+    command_summary: "crontab <file> or write to /etc/cron.d"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "crontab -e/-r or a shell writing under /etc/cron"
+
+  - rule: rules/linux/auditd/linux_setuid_bit_changed.yml
+    attack_technique: T1548.001
+    atomic_tests:
+      - id: 759055b3-3885-4582-a8ec-c00c9d64dd79
+        name: Set a SetUID flag on file
+      - id: 896dfe97-ae43-4101-8e96-9a7996555d80
+        name: Make and modify binary from C source
+    command_summary: "chmod u+s <file>"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "comm chmod with u+s/4755/6755"
+
+  - rule: rules/linux/auditd/linux_sudoers_modified.yml
+    attack_technique: T1548.003
+    atomic_tests:
+      - id: a7b17659-dd5e-46f7-b7d1-e6792c91d0bc
+        name: Unlimited sudo cache timeout
+    command_summary: "sed -i ... /etc/sudoers; visudo -c -f /etc/sudoers"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "comm visudo or shell writing to /etc/sudoers"
+
+  - rule: rules/linux/auditd/linux_authorized_keys_injected.yml
+    attack_technique: T1098.004
+    atomic_tests:
+      - id: 342cc723-127c-4d3a-8292-9c0c6b4ecadc
+        name: Modify SSH Authorized Keys
+    command_summary: "echo <key> >> ~/.ssh/authorized_keys"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "shell writing a path containing authorized_keys"
+
+  - rule: rules/linux/auditd/linux_history_cleared.yml
+    attack_technique: T1070.003
+    atomic_tests:
+      - id: 7e6721df-5f08-4370-9255-f06d8a77af4c
+        name: Clear history of a bunch of shells
+    command_summary: "unset HISTFILE; history -c"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "bash a2 contains 'history -c' or 'unset HISTFILE'"
+
+  - rule: rules/linux/auditd/linux_history_file_deleted.yml
+    attack_technique: T1070.003
+    atomic_tests:
+      - id: a934276e-2be5-4a36-93fd-98adbb5bd4fc
+        name: Clear Bash history (rm)
+    command_summary: "rm ~/.bash_history"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "comm rm with .bash_history/.zsh_history in argv"
+
+  - rule: rules/linux/auditd/linux_kernel_module_load.yml
+    attack_technique: T1547.006
+    atomic_tests:
+      - id: 687dcb93-9656-4853-9c36-9977315e9d23
+        name: Linux - Load Kernel Module via insmod
+    command_summary: "insmod <module.ko>"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "comm insmod or modprobe"
+
+  - rule: rules/linux/auditd/linux_ld_preload_modified.yml
+    attack_technique: T1574.006
+    atomic_tests:
+      - id: 39cb0e67-dd0d-4b74-a74b-c072db7ae991
+        name: Shared Library Injection via /etc/ld.so.preload
+    command_summary: "sh -c 'echo <lib> > /etc/ld.so.preload'"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "shell writing /etc/ld.so.preload"
+
+  - rule: rules/linux/auditd/linux_systemd_service_created.yml
+    attack_technique: T1543.002
+    atomic_tests:
+      - id: d9e4f24f-aa67-4c6e-bcbf-85622b697a7c
+        name: Create Systemd Service
+    command_summary: "write /etc/systemd/system/<svc>.service"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "shell/tee writing under /etc/systemd/system/"
+
+  - rule: rules/linux/auditd/linux_local_user_created_modified.yml
+    attack_technique: T1136.001
+    atomic_tests:
+      - id: 40d8eabd-e394-46f6-8785-b9bfa1d011d2
+        name: Create a user account on a Linux system
+    command_summary: "useradd -M -N -r -s /bin/bash -c evil_account <user>"
+    expected_logsource: "linux:auditd (EXECVE)"
+    expected_evidence: "comm useradd/usermod/adduser/passwd"
+
+  - rule: rules/cloud/aws_cloudtrail/aws_access_key_created.yml
+    attack_technique: T1098.001
+    atomic_tests:
+      - id: 8822c3b0-d9f9-4daf-a043-491160a31122
+        name: AWS - Create Access Key and Secret Key
+    command_summary: "aws iam create-access-key --user-name <user>"
+    expected_logsource: "aws:cloudtrail"
+    expected_evidence: "eventName CreateAccessKey by iam.amazonaws.com"
+    safety: cost_or_cloud_account
+
+  - rule: rules/cloud/aws_cloudtrail/aws_cloudtrail_logging_stopped.yml
+    attack_technique: T1685.002
+    atomic_tests:
+      - id: 9c10dc6b-20bd-403a-8e67-50ef7d07ed4e
+        name: AWS - CloudTrail Changes
+    command_summary: "aws cloudtrail update-trail ...; stop-logging; delete-trail"
+    expected_logsource: "aws:cloudtrail"
+    expected_evidence: "eventName StopLogging by cloudtrail.amazonaws.com"
+    safety: cost_or_cloud_account
+
+  - rule: rules/cloud/aws_cloudtrail/aws_cloudtrail_trail_deleted.yml
+    attack_technique: T1685.002
+    atomic_tests:
+      - id: 9c10dc6b-20bd-403a-8e67-50ef7d07ed4e
+        name: AWS - CloudTrail Changes
+    command_summary: "aws cloudtrail delete-trail --name <trail>"
+    expected_logsource: "aws:cloudtrail"
+    expected_evidence: "eventName DeleteTrail by cloudtrail.amazonaws.com"
+    safety: cost_or_cloud_account
+
+  - rule: rules/cloud/aws_cloudtrail/aws_iam_user_created.yml
+    attack_technique: T1136.003
+    atomic_tests:
+      - id: 8d1c2368-b503-40c9-9057-8e42f21c58ad
+        name: AWS - Create a new IAM user
+    command_summary: "aws iam create-user --user-name <user>"
+    expected_logsource: "aws:cloudtrail"
+    expected_evidence: "eventName CreateUser by iam.amazonaws.com"
+    safety: cost_or_cloud_account
+
+  - rule: rules/cloud/aws_cloudtrail/aws_ec2_run_instances_public_ip.yml
+    attack_technique: T1578.002
+    atomic_tests:
+      - id: e0c5c285-8903-4927-a9f8-a7c37eac37e2
+        name: Create EC2 Instance with user data
+    command_summary: "aws ec2 run-instances --image-id ... --count 1"
+    expected_logsource: "aws:cloudtrail"
+    expected_evidence: "eventName RunInstances by ec2.amazonaws.com"
+    safety: cost_or_cloud_account
+
+  - rule: rules/network/zeek/net_outbound_port_scan.yml
+    attack_technique: T1046
+    atomic_tests:
+      - id: 515942b0-a09f-4163-a7bb-22fefb6f185f
+        name: Port Scan Nmap
+    command_summary: "nmap -sS <range> -p <port>"
+    expected_logsource: "zeek:conn"
+    expected_evidence: "conn_state S0 to a small set of service ports on an external host"
+
+  - rule: rules/network/zeek/net_dns_long_subdomain_query.yml
+    attack_technique: T1071.004
+    atomic_tests:
+      - id: fef31710-223a-40ee-8462-a396d6b66978
+        name: DNS Long Domain Query
+    command_summary: "PowerShell DNS query with a long subdomain label"
+    expected_logsource: "zeek:dns"
+    expected_evidence: "query A record with 50+ char label and nested long labels"
