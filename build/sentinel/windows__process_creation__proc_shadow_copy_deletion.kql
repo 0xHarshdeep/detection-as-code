@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessCommandLine contains "vssadmin delete shadows" or TargetProcessCommandLine contains "vssadmin.exe delete shadows" or TargetProcessCommandLine contains "wmic shadowcopy delete" or TargetProcessCommandLine contains "wbadmin delete catalog" or TargetProcessCommandLine contains "wbadmin delete systemstatebackup"

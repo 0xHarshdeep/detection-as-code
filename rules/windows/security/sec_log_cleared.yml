@@ -1,0 +1,21 @@
+title: Security Log Cleared
+id: 5a0c1e3d-7b4f-4c0a-8d8e-2f3a4b5c6d77
+status: experimental
+description: Detects the Windows Security event log being cleared (EventID 1102), an anti-forensics action.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+level: high
+falsepositives:
+  - Authorised log maintenance by administrators

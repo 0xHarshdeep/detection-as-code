@@ -1,0 +1,1 @@
+any where process.executable:"*\\wmic.exe" and process.command_line:"*process call create*"

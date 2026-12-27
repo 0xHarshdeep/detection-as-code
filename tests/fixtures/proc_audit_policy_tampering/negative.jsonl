@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\auditpol.exe", "CommandLine": "auditpol.exe /get /category:*", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe", "ProcessId": 6020}

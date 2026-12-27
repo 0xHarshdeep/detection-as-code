@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\rundll32.exe" and (TargetProcessCommandLine contains "javascript:" or TargetProcessCommandLine contains "\\AppData\\Local\\Temp\\" or TargetProcessCommandLine contains "\\Users\\Public\\")

@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks.exe /create /tn Updater /tr C:\\Users\\Public\\upd.exe /sc onlogon", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe", "ProcessId": 5800}

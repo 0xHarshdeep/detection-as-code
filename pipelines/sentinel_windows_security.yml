@@ -1,0 +1,20 @@
+name: Sentinel Windows Security table
+priority: 20
+allowed_backends:
+  - kusto
+transformations:
+  - id: sentinel_security_table
+    type: set_state
+    key: query_table
+    val: SecurityEvent
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: security
+postprocessing:
+  - type: simple_template
+    template: "SecurityEvent\n| where {query}"
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: security

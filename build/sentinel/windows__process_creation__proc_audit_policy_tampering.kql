@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\auditpol.exe" and (TargetProcessCommandLine contains "/set" or TargetProcessCommandLine contains "/clear")

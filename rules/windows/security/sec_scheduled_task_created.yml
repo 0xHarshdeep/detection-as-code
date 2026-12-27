@@ -1,0 +1,22 @@
+title: Scheduled Task Created via Security Log
+id: 8d3f4b6a-0e7c-4f3d-9a1b-5c6d7e8f9a00
+status: experimental
+description: Detects a scheduled task registration in the Windows Security log (EventID 4698).
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  condition: selection
+level: medium
+falsepositives:
+  - Software installers and management tools registering scheduled tasks

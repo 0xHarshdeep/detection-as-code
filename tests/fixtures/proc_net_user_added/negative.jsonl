@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\net.exe", "CommandLine": "net accounts", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe", "ProcessId": 5920}

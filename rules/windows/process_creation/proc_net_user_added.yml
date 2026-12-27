@@ -1,0 +1,25 @@
+title: Local User Created via Net User
+id: 0b5d6f8e-2c9a-4d5b-9e3f-7a8b9c0d1e22
+status: experimental
+description: Detects net.exe creating a local account or adding it to a privileged group.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\net.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - ' user '
+      - ' localgroup administrators '
+  condition: selection_img and selection_cmd
+level: medium
+falsepositives:
+  - IT provisioning scripts and helpdesk account creation

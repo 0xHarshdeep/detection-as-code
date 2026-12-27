@@ -1,0 +1,37 @@
+$ sigma version
+3.1.0 (online pypi.org: 4.2.0)
+
+$ sigma list targets
++-------------+----------------------------------------+------------------------------+---------------+
+| Identifier  | Target Query Language                  | Processing Pipeline Required | Plugin        |
++-------------+----------------------------------------+------------------------------+---------------+
+| lucene      | Elasticsearch Lucene                   | Yes                          | elasticsearch |
+| eql         | Elasticsearch EQL                      | Yes                          | elasticsearch |
+| esql        | ES|QL backend                          | Yes                          | elasticsearch |
+| elastalert  | Elasticsearch Elastalert               | Yes                          | elasticsearch |
+| kusto       | Kusto backend                          | No                           | kusto         |
+| splunk      | Splunk SPL & tstats data model queries | Yes                          | splunk        |
+| splunk_spl2 | Splunk SPL2 queries                    | Yes                          | splunk        |
++-------------+----------------------------------------+------------------------------+---------------+
+
+$ sigma list pipelines
++----------------------------+----------+--------------------------------------------------------------+----------------------------------------+----------------------+
+| Identifier                 | Priority | Processing Pipeline                                          | Backends                               | Plugin               |
++----------------------------+----------+--------------------------------------------------------------+----------------------------------------+----------------------+
+| azure_monitor              | 10       | Generic Log Sources to Azure Monitor tables and fields       | kusto                                  | azuremonitor         |
+| ecs_windows                | 20       | Elastic Common Schema (ECS) Windows log mappings from        | elasticsearch, eql, lucene, opensearch | elasticsearch        |
+|                            |          | Winlogbeat from version 7                                    |                                        |                      |
+| ecs_windows_old            | 20       | Elastic Common Schema (ECS) Windows log mappings from        | elasticsearch, eql, lucene, opensearch | elasticsearch        |
+|                            |          | Winlogbeat up to version 6                                   |                                        |                      |
+| ecs_zeek_beats             | 20       | Elastic Common Schema (ECS) for Zeek using filebeat >= 7.6.1 | elasticsearch, eql, lucene, opensearch | elasticsearch        |
+| ecs_zeek_corelight         | 20       | Elastic Common Schema (ECS) mapping from Corelight           | elasticsearch, eql, lucene, opensearch | elasticsearch        |
+| ecs_kubernetes             | 30       | Elastic Common Schema (ECS) Kubernetes audit log mappings    | elasticsearch, eql, lucene             | elasticsearch        |
+| ecs_macos_esf              | 30       | Elastic Common Schema (ECS) macOS Endpoint Security          | elasticsearch, eql, lucene, opensearch | elasticsearch        |
+|                            |          | Framework (ESF) mappings                                     |                                        |                      |
+| microsoft_365_defender     | 10       | Generic Log Sources to Windows XDR tables and fields         | kusto                                  | microsoft365defender |
+| microsoft_xdr              | 10       | Generic Log Sources to Windows XDR tables and fields         | kusto                                  | microsoftxdr         |
+| sentinel_asim              | 10       | Generic Log Sources to Sentinel ASIM tables and fields       | kusto                                  | sentinelasim         |
+| splunk_windows             | 20       | Splunk Windows log source conditions                         | splunk, splunk_spl2                    | splunk               |
+| splunk_sysmon_acceleration | 25       | Splunk Windows Sysmon search acceleration keywords           | splunk, splunk_spl2                    | splunk               |
+| splunk_cim                 | 20       | Splunk CIM Data Model Mapping                                | splunk, splunk_spl2                    | splunk               |
++----------------------------+----------+--------------------------------------------------------------+----------------------------------------+----------------------+

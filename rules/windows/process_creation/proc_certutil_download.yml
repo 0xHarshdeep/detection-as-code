@@ -1,0 +1,26 @@
+title: Certutil Download or Decode
+id: 2f6b9c1a-4d7e-4a2b-8f3c-1e5a7b9c0d22
+status: experimental
+description: Detects certutil used to download a remote file or decode a payload.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\certutil.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - 'urlcache'
+      - '-decode'
+      - '-decodehex'
+  condition: selection_img and selection_cmd
+level: high
+falsepositives:
+  - Certificate management scripts using certutil urlcache

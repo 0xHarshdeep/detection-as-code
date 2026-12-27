@@ -1,0 +1,23 @@
+title: WMIC Process Call Create
+id: 6d1f2b4a-8e5c-4f1d-8a9b-3c4d5e6f7a88
+status: experimental
+description: Detects wmic.exe spawning a process through Win32_Process Create, a common lateral movement and execution primitive.
+references:
+  - https://attack.mitre.org/techniques/T1047/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1047
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\wmic.exe'
+  selection_cmd:
+    CommandLine|contains: 'process call create'
+  condition: selection_img and selection_cmd
+level: medium
+falsepositives:
+  - Legacy administration scripts using wmic to start services or tasks

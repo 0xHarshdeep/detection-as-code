@@ -1,0 +1,1 @@
+any where (process.parent.executable like~ ("*\\winword.exe", "*\\excel.exe", "*\\powerpnt.exe", "*\\outlook.exe")) and (process.executable like~ ("*\\cmd.exe", "*\\powershell.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe"))

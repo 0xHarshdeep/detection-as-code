@@ -1,0 +1,1 @@
+Image="*\\wmic.exe" CommandLine="*process call create*"

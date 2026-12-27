@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\wbem\\wmic.exe", "CommandLine": "wmic.exe process call create \"cmd.exe /c powershell -w hidden\"", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe", "ProcessId": 5500}

@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\net.exe", "CommandLine": "net user svc_backup P@ssw0rd123 /add", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\jdoe", "ProcessId": 5900}

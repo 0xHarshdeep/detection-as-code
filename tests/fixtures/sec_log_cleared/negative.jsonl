@@ -1,0 +1,1 @@
+{"EventID": 4624, "Channel": "Security", "ProviderName": "Microsoft-Windows-Security-Auditing", "TargetUserName": "jdoe", "TargetDomainName": "CORP", "LogonType": 2, "IpAddress": "10.10.1.20", "Computer": "WKSTN-01.corp.example"}

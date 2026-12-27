@@ -1,0 +1,1 @@
+any where process.executable:"*\\regsvr32.exe" and (process.command_line like~ ("*scrobj.dll*", "*/i:http*", "*/i:https*"))

@@ -1,0 +1,1 @@
+{"EventID": 4722, "Channel": "Security", "ProviderName": "Microsoft-Windows-Security-Auditing", "TargetUserName": "jdoe", "TargetDomainName": "CORP", "SubjectUserName": "CORP\\admin", "SubjectDomainName": "CORP", "Computer": "DC01.corp.example"}

@@ -1,0 +1,14 @@
+# Pinned stack verified with pip check on Python 3.14.10.
+# sigma-cli 4.x / pySigma 2.5.0 currently crash on the Sentinel (kusto) plugin
+# (ImportError: SigmaTransformationError), so the 3.1.0 / 1.5.1 line is pinned.
+sigma-cli==3.1.0
+pySigma==1.5.1
+pySigma-backend-splunk==2.1.0
+pySigma-backend-elasticsearch==2.0.3
+pySigma-backend-microsoft365defender==0.3.2
+pySigma-backend-kusto==1.0.1
+PyYAML==6.0.5
+jsonschema==4.26.0
+pytest==9.2.0
+yamllint==1.38.0
+pre-commit==4.6.0

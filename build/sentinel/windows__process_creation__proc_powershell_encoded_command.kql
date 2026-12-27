@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessName endswith "\\powershell.exe" or TargetProcessName endswith "\\pwsh.exe") and (TargetProcessCommandLine contains "-encodedcommand" or TargetProcessCommandLine contains "-enc " or TargetProcessCommandLine contains "-encoded ")

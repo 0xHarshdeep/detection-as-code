@@ -1,0 +1,32 @@
+title: Office Application Spawns Shell
+id: 7e2a3c5b-9f6d-4a2e-9b0c-4d5e6f7a8b99
+status: experimental
+description: Detects Office applications spawning a shell or script host, typical of a malicious document macro.
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: selection_parent and selection_child
+level: high
+falsepositives:
+  - Office add-ins or macros legitimately launching scripts

@@ -1,0 +1,1 @@
+{"EventID": 4625, "Channel": "Security", "ProviderName": "Microsoft-Windows-Security-Auditing", "TargetUserName": "svc_backup", "TargetDomainName": "CORP", "LogonType": 3, "Status": "0xc000006d", "SubStatus": "0xc000006a", "IpAddress": "203.0.113.50", "WorkstationName": "WKSTN-01", "Computer": "FS01.corp.example"}

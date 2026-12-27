@@ -1,0 +1,28 @@
+title: PowerShell Encoded Command
+id: 6a8de1a2-3f2b-4c9e-9a1d-7b5c2e4f8a10
+status: experimental
+description: Detects PowerShell invoked with an encoded command flag, used to hide script content.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flag:
+    CommandLine|contains:
+      - '-encodedcommand'
+      - '-enc '
+      - '-encoded '
+  condition: selection_img and selection_flag
+level: high
+falsepositives:
+  - Management tooling deploying base64 encoded scripts

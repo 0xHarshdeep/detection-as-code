@@ -1,0 +1,26 @@
+title: Failed Logon Burst (Single Event)
+id: 6b1d2f4e-8c5a-4d1b-9e9f-3a4b5c6d7e88
+status: experimental
+description: >
+  Detects a failed network logon (4625, LogonType 3) against an account with a specific
+  failure reason. Offline v1 evaluates single events; a threshold/correlation variant
+  (e.g. 10 failures in 5 minutes per TargetUserName) is documented as v2.
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType: 3
+    Status: '0xc000006d'
+  condition: selection
+level: medium
+falsepositives:
+  - Misconfigured service accounts or scheduled jobs with stale credentials

@@ -1,0 +1,26 @@
+title: Rundll32 Script or User-Path DLL Execution
+id: 5c9e1a3f-7d4b-4e0c-9f8a-2b3c4d5e6f77
+status: experimental
+description: Detects rundll32 executing javascript URLs or DLLs from user-writable paths.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+author: detection-as-code contributor
+date: 2026/12/27
+tags:
+  - attack.stealth
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\rundll32.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - 'javascript:'
+      - '\AppData\Local\Temp\'
+      - '\Users\Public\'
+  condition: selection_img and selection_cmd
+level: high
+falsepositives:
+  - Software running helper DLLs from user profile directories

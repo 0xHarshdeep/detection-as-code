@@ -1,0 +1,9 @@
+[project]
+name = "detection-as-code"
+version = "0.1.0"
+description = "Sigma rule library with fixture-tested detections and multi-SIEM conversion"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

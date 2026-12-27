@@ -1,0 +1,1 @@
+any where process.executable:"*\\mshta.exe" and (process.command_line like~ ("*http://*", "*https://*", "*javascript:*", "*vbscript:*"))

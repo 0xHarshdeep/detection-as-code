@@ -1,0 +1,2 @@
+imProcessCreate
+| where TargetProcessName endswith "\\regsvr32.exe" and (TargetProcessCommandLine contains "scrobj.dll" or TargetProcessCommandLine contains "/i:http" or TargetProcessCommandLine contains "/i:https")

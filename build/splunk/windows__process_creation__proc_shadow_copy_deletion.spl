@@ -1,0 +1,1 @@
+CommandLine IN ("*vssadmin delete shadows*", "*vssadmin.exe delete shadows*", "*wmic shadowcopy delete*", "*wbadmin delete catalog*", "*wbadmin delete systemstatebackup*")

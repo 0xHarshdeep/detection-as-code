@@ -1,0 +1,1 @@
+{"EventID": 4699, "Channel": "Security", "ProviderName": "Microsoft-Windows-Security-Auditing", "SubjectUserName": "CORP\\admin", "SubjectDomainName": "CORP", "TaskName": "\\Updater", "Computer": "WKSTN-01.corp.example"}

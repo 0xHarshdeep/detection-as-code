@@ -1,0 +1,1 @@
+{"EventID": 1, "Channel": "Microsoft-Windows-Sysmon/Operational", "Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil.exe -hashfile C:\\Windows\\System32\\drivers\\etc\\hosts SHA256", "ParentImage": "C:\\Windows\\explorer.exe", "User": "CORP\\jdoe", "ProcessId": 5140}
