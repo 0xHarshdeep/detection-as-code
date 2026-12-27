@@ -7,8 +7,8 @@ and a false-positive tuning log.
 ## Status
 
 Week 1 complete: repo skeleton, 15 Windows rules, fixture pairs, conversion script,
-metadata linter and pre-commit hooks. Offline rule evaluation (`dettest`), Linux/cloud/network
-rules, CI workflow, coverage map and tuning log land in Weeks 2-4.
+metadata linter and pre-commit hooks. Week 2 in progress: offline rule evaluator `dettest`
+is in place; Linux/network/extra Windows rules, CI workflow and coverage map are still pending.
 
 ## Quickstart
 
@@ -48,6 +48,21 @@ tests/        fixtures + pytest checks
 scripts/      convert.sh, lint_metadata.py
 build/        generated splunk/, sentinel/, elastic/ queries
 ```
+
+## Offline evaluator (`dettest`)
+
+`python -m dettest rules/ tests/fixtures/` evaluates every rule against its
+`positive.jsonl` / `negative.jsonl` fixtures and exits nonzero if a positive event does not
+match, a negative event matches, a fixture is missing/empty, or a rule uses an unsupported
+feature. Add `--json` for a machine-readable report.
+
+Supported: field modifiers `contains`, `startswith`, `endswith`, `all`, `any`, `*`/`?`
+wildcards, `|` lists, nested selection lists, `and`/`or`/`not` with parentheses, nested
+mapping field lookups (`userIdentity.type`), numeric/boolean values.
+Unsupported (raises `UnsupportedFeature` instead of silently ignoring): regex (`|re`),
+backslash/escape modifiers, CIDR/base64 (`|base64offset`, etc.), field-references in
+conditions, `near`, aggregation expressions (`| count()`), `timeframe`.
+Keywords in plain lists are unsupported too; use field mappings.
 
 ## Measured so far (Week 1)
 
