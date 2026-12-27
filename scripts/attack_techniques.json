@@ -1,0 +1,434 @@
+{
+  "attack_version": "20.2",
+  "retrieved": "2026-12-27",
+  "source": "https://attack.mitre.org/techniques/enterprise/",
+  "techniques": {
+    "T1003.001": {
+      "name": "LSASS Memory",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1003.006": {
+      "name": "DCSync",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1021.001": {
+      "name": "Remote Desktop Protocol",
+      "tactics": [
+        "lateral-movement"
+      ]
+    },
+    "T1021.002": {
+      "name": "SMB/Windows Admin Shares",
+      "tactics": [
+        "lateral-movement"
+      ]
+    },
+    "T1021.004": {
+      "name": "SSH",
+      "tactics": [
+        "lateral-movement"
+      ]
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1046": {
+      "name": "Network Service Discovery",
+      "tactics": [
+        "discovery"
+      ]
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1048": {
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactics": [
+        "exfiltration"
+      ]
+    },
+    "T1053.003": {
+      "name": "Cron",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "tactics": [
+        "stealth",
+        "privilege-escalation"
+      ]
+    },
+    "T1055.008": {
+      "name": "Ptrace System Calls",
+      "tactics": [
+        "stealth",
+        "privilege-escalation"
+      ]
+    },
+    "T1059": {
+      "name": "Command and Scripting Interpreter",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1059.004": {
+      "name": "Unix Shell",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1070.003": {
+      "name": "Clear Command History",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1071.004": {
+      "name": "DNS",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1078": {
+      "name": "Valid Accounts",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ]
+    },
+    "T1078.004": {
+      "name": "Cloud Accounts",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ]
+    },
+    "T1098": {
+      "name": "Account Manipulation",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1098.001": {
+      "name": "Additional Cloud Credentials",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1098.004": {
+      "name": "SSH Authorized Keys",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1110.001": {
+      "name": "Password Guessing",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1110.003": {
+      "name": "Password Spraying",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1136.001": {
+      "name": "Local Account",
+      "tactics": [
+        "persistence"
+      ]
+    },
+    "T1136.003": {
+      "name": "Cloud Account",
+      "tactics": [
+        "persistence"
+      ]
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1197": {
+      "name": "BITS Jobs",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "execution"
+      ]
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1218.005": {
+      "name": "Mshta",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1218.007": {
+      "name": "Msiexec",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1218.010": {
+      "name": "Regsvr32",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1222.002": {
+      "name": "Linux and Mac Permissions",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "tactics": [
+        "impact"
+      ]
+    },
+    "T1490": {
+      "name": "Inhibit System Recovery",
+      "tactics": [
+        "impact"
+      ]
+    },
+    "T1530": {
+      "name": "Data from Cloud Storage",
+      "tactics": [
+        "collection"
+      ]
+    },
+    "T1543.002": {
+      "name": "Systemd Service",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1546": {
+      "name": "Event Triggered Execution",
+      "tactics": [
+        "privilege-escalation",
+        "persistence"
+      ]
+    },
+    "T1547.001": {
+      "name": "Registry Run Keys / Startup Folder",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1547.006": {
+      "name": "Kernel Modules and Extensions",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1548.001": {
+      "name": "Setuid and Setgid",
+      "tactics": [
+        "privilege-escalation"
+      ]
+    },
+    "T1548.003": {
+      "name": "Sudo and Sudo Caching",
+      "tactics": [
+        "privilege-escalation"
+      ]
+    },
+    "T1550.002": {
+      "name": "Pass the Hash",
+      "tactics": [
+        "lateral-movement"
+      ]
+    },
+    "T1552.001": {
+      "name": "Credentials In Files",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1556.006": {
+      "name": "Multi-Factor Authentication",
+      "tactics": [
+        "defense-impairment",
+        "persistence",
+        "credential-access"
+      ]
+    },
+    "T1558.003": {
+      "name": "Kerberoasting",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1558.004": {
+      "name": "AS-REP Roasting",
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    "T1566": {
+      "name": "Phishing",
+      "tactics": [
+        "initial-access"
+      ]
+    },
+    "T1571": {
+      "name": "Non-Standard Port",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1573": {
+      "name": "Encrypted Channel",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1573.002": {
+      "name": "Asymmetric Cryptography",
+      "tactics": [
+        "command-and-control"
+      ]
+    },
+    "T1574.006": {
+      "name": "Dynamic Linker Hijacking",
+      "tactics": [
+        "stealth",
+        "execution"
+      ]
+    },
+    "T1578.002": {
+      "name": "Create Cloud Instance",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685": {
+      "name": "Disable or Modify Tools",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685.001": {
+      "name": "Disable or Modify Windows Event Log",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685.002": {
+      "name": "Disable or Modify Cloud Log",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685.004": {
+      "name": "Disable or Modify Linux Audit System Log",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685.005": {
+      "name": "Clear Windows Event Logs",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1685.006": {
+      "name": "Clear Linux or Mac System Logs",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1686.001": {
+      "name": "Cloud Firewall",
+      "tactics": [
+        "defense-impairment"
+      ]
+    },
+    "T1686.003": {
+      "name": "Windows Host Firewall",
+      "tactics": [
+        "defense-impairment"
+      ]
+    }
+  }
+}

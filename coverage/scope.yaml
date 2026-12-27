@@ -1,0 +1,19 @@
+# Techniques deliberately not covered in v1. Coverage means "at least one rule tagged",
+# not "complete detection"; these are the gaps we are honest about.
+uncovered_focus:
+  - technique_id: T1055
+    reason: "Process injection needs memory/ETW telemetry; process_access only covers LSASS access (T1003.001)."
+  - technique_id: T1021.001
+    reason: "RDP logons (4624 LogonType 10) are not in the collected log sources; remote-service rules cover SMB and SSH only."
+  - technique_id: T1550.002
+    reason: "Pass-the-Hash needs 4624 NTLM logon correlation with source host and prior failure context; correlation is v2."
+  - technique_id: T1486
+    reason: "No file-modification or entropy telemetry (Sysmon file events are not ingested); encryption behaviour is not detected."
+  - technique_id: T1059.003
+    reason: "cmd.exe is generic and noisy on its own; no child-process telemetry to distinguish interactive use from exploitation."
+  - technique_id: T1546
+    reason: "Event-triggered execution (WMI subscriptions, accessibility features) needs baseline knowledge and telemetry not collected here."
+  - technique_id: T1036
+    reason: "Masquerading requires file hash/signature or path-reputation comparison; out of scope for log-only v1 rules."
+  - technique_id: T1566
+    reason: "Phishing requires email gateway or attachment telemetry; not part of the collected log sources."

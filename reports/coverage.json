@@ -1,0 +1,1661 @@
+{
+  "attack_version": "20.2",
+  "by_logsource": {
+    "aws:cloudtrail": 15,
+    "linux:auditd": 20,
+    "windows:directory-service": 1,
+    "windows:process_access": 1,
+    "windows:process_creation": 19,
+    "windows:registry_set": 2,
+    "windows:security": 11,
+    "zeek:conn": 5,
+    "zeek:dns": 4,
+    "zeek:http": 4,
+    "zeek:ssl": 2
+  },
+  "by_technique": [
+    {
+      "log_sources": [
+        "windows:process_access"
+      ],
+      "rule_files": [
+        "windows/process_access/lsass_memory_access.yml"
+      ],
+      "rule_ids": [
+        "9c2d4b6e-1a3f-4c5d-8e7f-9a0b1c2d3e41"
+      ],
+      "severities": [
+        "critical"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "identity/windows_ad/ad_dcsync_replication.yml"
+      ],
+      "rule_ids": [
+        "3c7a9e5b-0d4f-4a6c-9e8b-2f3a4b5c6d73"
+      ],
+      "severities": [
+        "critical"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1003.006",
+      "technique_name": "DCSync"
+    },
+    {
+      "log_sources": [
+        "zeek:conn"
+      ],
+      "rule_files": [
+        "network/zeek/net_outbound_smb_external.yml"
+      ],
+      "rule_ids": [
+        "3d9f1b5a-0c4e-4f7d-8b1a-2d3e4f5a6b85"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "lateral-movement",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "technique_id": "T1021.002",
+      "technique_name": "SMB/Windows Admin Shares"
+    },
+    {
+      "log_sources": [
+        "zeek:conn"
+      ],
+      "rule_files": [
+        "network/zeek/net_ssh_nonstandard_port_outbound.yml"
+      ],
+      "rule_ids": [
+        "4f0d6b2e-5a7c-4e9d-9f1a-3c4d5e6f7a89"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "lateral-movement",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "technique_id": "T1021.004",
+      "technique_name": "SSH"
+    },
+    {
+      "log_sources": [
+        "zeek:conn"
+      ],
+      "rule_files": [
+        "network/zeek/net_outbound_port_scan.yml"
+      ],
+      "rule_ids": [
+        "1c7a3e9b-2d4f-4b6a-8c8d-0f1a2b3c4d56"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_wmic_process_call_create.yml"
+      ],
+      "rule_ids": [
+        "6d1f2b4a-8e5c-4f1d-8a9b-3c4d5e6f7a88"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution"
+      ],
+      "technique_id": "T1047",
+      "technique_name": "Windows Management Instrumentation"
+    },
+    {
+      "log_sources": [
+        "zeek:conn",
+        "zeek:dns",
+        "zeek:http"
+      ],
+      "rule_files": [
+        "network/zeek/net_dns_txt_record_burst.yml",
+        "network/zeek/net_icmp_large_payload.yml",
+        "network/zeek/net_large_outbound_http_post.yml"
+      ],
+      "rule_ids": [
+        "0b6f2d8a-1c3e-4a5f-9b7c-9e0f1a2b3c45",
+        "3e9c5a1d-4f6b-4d8c-8e0f-2b3c4d5e6f78",
+        "5a1e7c3f-6b8d-4f0e-8a2b-4d5e6f7a8b90"
+      ],
+      "severities": [
+        "low",
+        "medium"
+      ],
+      "tactic": "exfiltration",
+      "tactics": [
+        "exfiltration"
+      ],
+      "technique_id": "T1048",
+      "technique_name": "Exfiltration Over Alternative Protocol"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_crontab_modified.yml"
+      ],
+      "rule_ids": [
+        "4d0b6f2e-5a7c-4d9b-8e1f-3a4b5c6d7e64"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1053.003",
+      "technique_name": "Cron"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation",
+        "windows:security"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_schtasks_create.yml",
+        "windows/security/sec_scheduled_task_created.yml"
+      ],
+      "rule_ids": [
+        "8d3f4b6a-0e7c-4f3d-9a1b-5c6d7e8f9a00",
+        "9a4c5e7d-1b8f-4c4a-8d2e-6f7a8b9c0d11"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_ptrace_memory_dump.yml"
+      ],
+      "rule_ids": [
+        "1e7c3a9f-2b4d-4e6c-9f8a-0b1c2d3e4f31"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1055.008",
+      "technique_name": "Ptrace System Calls"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_ssm_send_command.yml"
+      ],
+      "rule_ids": [
+        "7d4b0f6c-8e2a-4c3b-9f5d-0a1b2c3d4e54"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution"
+      ],
+      "technique_id": "T1059",
+      "technique_name": "Command and Scripting Interpreter"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_powershell_encoded_command.yml"
+      ],
+      "rule_ids": [
+        "6a8de1a2-3f2b-4c9e-9a1d-7b5c2e4f8a10"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution"
+      ],
+      "technique_id": "T1059.001",
+      "technique_name": "PowerShell"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_bash_dev_tcp_reverse_shell.yml",
+        "linux/auditd/linux_netcat_reverse_shell.yml"
+      ],
+      "rule_ids": [
+        "1a7e3c9b-2d4f-4a6e-9b8c-0d1e2f3a4b31",
+        "7d3f5b9a-4c8e-4f1d-8b5a-6d7e8f9a0b29"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution"
+      ],
+      "technique_id": "T1059.004",
+      "technique_name": "Unix Shell"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_history_cleared.yml",
+        "linux/auditd/linux_history_file_deleted.yml"
+      ],
+      "rule_ids": [
+        "3a9e5c1b-4d6f-4a8e-9b0c-2d3e4f5a6b53",
+        "6c2e4a8f-3b7d-4e0c-9a4f-5c6d7e8f9a18"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1070.003",
+      "technique_name": "Clear Command History"
+    },
+    {
+      "log_sources": [
+        "zeek:conn",
+        "zeek:http"
+      ],
+      "rule_files": [
+        "network/zeek/net_http_suspicious_user_agent.yml",
+        "network/zeek/net_long_low_volume_connection.yml"
+      ],
+      "rule_ids": [
+        "4e0a2c6b-1d5f-4a8e-9c2b-3e4f5a6b7c96",
+        "9a5e1c7f-0b2d-4f4e-8a6b-8d9e0f1a2b34"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1071.001",
+      "technique_name": "Web Protocols"
+    },
+    {
+      "log_sources": [
+        "zeek:dns"
+      ],
+      "rule_files": [
+        "network/zeek/net_dns_long_subdomain_query.yml",
+        "network/zeek/net_dns_nxdomain_entropy.yml",
+        "network/zeek/net_dns_rare_tld_lookup.yml"
+      ],
+      "rule_ids": [
+        "6d2b8f4c-7e9a-4c1b-8d3e-5a6b7c8d9e01",
+        "7e3c9a5d-8f0b-4d2c-9e4f-6b7c8d9e0f12",
+        "8f4d0b6e-9a1c-4e3d-8f5a-7c8d9e0f1a23"
+      ],
+      "severities": [
+        "low",
+        "medium"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1071.004",
+      "technique_name": "DNS"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "identity/windows_ad/ad_explicit_credentials_remote.yml"
+      ],
+      "rule_ids": [
+        "8b2f4d0a-5c9e-4f1b-8d3a-7e8f9a0b1c28"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ],
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_console_login_without_mfa.yml",
+        "cloud/aws_cloudtrail/aws_root_account_activity.yml"
+      ],
+      "rule_ids": [
+        "6e3c9a5d-7f1b-4d2c-8a4e-9b0c1d2e3f43",
+        "7f4d0b6e-8a2c-4e3d-9b5f-0c1d2e3f4a54"
+      ],
+      "severities": [
+        "high",
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ],
+      "technique_id": "T1078.004",
+      "technique_name": "Cloud Accounts"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail",
+        "linux:auditd",
+        "windows:directory-service",
+        "windows:security"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_admin_policy_attached.yml",
+        "cloud/aws_cloudtrail/aws_iam_policy_version_created.yml",
+        "identity/windows_ad/ad_directory_object_modified.yml",
+        "identity/windows_ad/ad_password_never_expires.yml",
+        "identity/windows_ad/ad_privileged_group_member_added.yml",
+        "linux/auditd/linux_sshd_config_modified.yml"
+      ],
+      "rule_ids": [
+        "0a6c8e2d-7f1b-4c4a-9e8d-9a0b1c2d3e52",
+        "0c7a3e9b-1d5f-4b6a-8e8c-3f4a5b6c7d87",
+        "1d8b4f0c-2e6a-4c7b-9f9d-4a5b6c7d8e98",
+        "4d8b0f6c-1e5a-4b7d-8f9c-3a4b5c6d7e84",
+        "5e9c1a7d-2f6b-4c8e-9a0d-4b5c6d7e8f95",
+        "7a1e3c9f-4b8d-4e0a-9c2f-6d7e8f9a0b17"
+      ],
+      "severities": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1098",
+      "technique_name": "Account Manipulation"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_access_key_created.yml"
+      ],
+      "rule_ids": [
+        "8a5e1c7f-9b3d-4f4e-8c6a-1d2e3f4a5b65"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1098.001",
+      "technique_name": "Additional Cloud Credentials"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_authorized_keys_injected.yml"
+      ],
+      "rule_ids": [
+        "6f2d8b4a-7c9e-4f1d-8a3b-5c6d7e8f9a86"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1098.004",
+      "technique_name": "SSH Authorized Keys"
+    },
+    {
+      "log_sources": [
+        "linux:auditd",
+        "windows:process_creation",
+        "zeek:http"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_curl_wget_piped_to_shell.yml",
+        "linux/auditd/linux_download_to_tmp.yml",
+        "network/zeek/net_http_executable_download.yml",
+        "windows/process_creation/proc_certutil_download.yml"
+      ],
+      "rule_ids": [
+        "1b7d9f3e-8a2c-4d5b-8f9e-0b1c2d3e4f63",
+        "2b8f4d0c-3e5a-4b7f-8c9d-1e2f3a4b5c42",
+        "2f6b9c1a-4d7e-4a2b-8f3c-1e5a7b9c0d22",
+        "9f5b7d1c-6e0a-4b3f-8d7c-8f9a0b1c2d41"
+      ],
+      "severities": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1105",
+      "technique_name": "Ingress Tool Transfer"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "windows/security/sec_bruteforce_failed_logon.yml"
+      ],
+      "rule_ids": [
+        "6b1d2f4e-8c5a-4d1b-9e9f-3a4b5c6d7e88"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1110.001",
+      "technique_name": "Password Guessing"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "identity/windows_ad/ad_password_spray_failures.yml"
+      ],
+      "rule_ids": [
+        "6f0d2b8e-3a7c-4d9f-8b1e-5c6d7e8f9a06"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1110.003",
+      "technique_name": "Password Spraying"
+    },
+    {
+      "log_sources": [
+        "linux:auditd",
+        "windows:process_creation",
+        "windows:security"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_local_user_created_modified.yml",
+        "linux/auditd/linux_passwd_file_modified.yml",
+        "windows/process_creation/proc_net_user_added.yml",
+        "windows/security/sec_new_local_user.yml"
+      ],
+      "rule_ids": [
+        "0b5d6f8e-2c9a-4d5b-9e3f-7a8b9c0d1e22",
+        "7c2e3a5f-9d6b-4e2c-8f0a-4b5c6d7e8f99",
+        "8b4f0d6c-9e1a-4b3f-8c5d-7e8f9a0b1c08",
+        "8e4a6c0b-5d9f-4a2e-9c6b-7e8f9a0b1c30"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence"
+      ],
+      "technique_id": "T1136.001",
+      "technique_name": "Local Account"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_iam_user_created.yml"
+      ],
+      "rule_ids": [
+        "9b6f2d8a-0c4e-4a5f-9d7b-2e3f4a5b6c76"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence"
+      ],
+      "technique_id": "T1136.003",
+      "technique_name": "Cloud Account"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_base64_decode_to_shell.yml"
+      ],
+      "rule_ids": [
+        "9c5a1e7d-0f2b-4c4a-9d6e-8f9a0b1c2d19"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1140",
+      "technique_name": "Deobfuscate/Decode Files or Information"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_bitsadmin_transfer.yml"
+      ],
+      "rule_ids": [
+        "9b2e4f6a-1c3d-4e5f-8a7b-9c0d1e2f3a41"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "execution"
+      ],
+      "technique_id": "T1197",
+      "technique_name": "BITS Jobs"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_office_spawns_shell.yml"
+      ],
+      "rule_ids": [
+        "7e2a3c5b-9f6d-4a2e-9b0c-4d5e6f7a8b99"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "execution",
+      "tactics": [
+        "execution"
+      ],
+      "technique_id": "T1204.002",
+      "technique_name": "Malicious File"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_mshta_remote_hta.yml"
+      ],
+      "rule_ids": [
+        "3a7c9e1d-5b2f-4c8a-9d6e-0f1a2b3c4d55"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1218.005",
+      "technique_name": "Mshta"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_msiexec_remote_msi.yml"
+      ],
+      "rule_ids": [
+        "5f8e0d2a-7c9b-4e1f-8a3b-5c6d7e8f9a07"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1218.007",
+      "technique_name": "Msiexec"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_regsvr32_squiblydoo.yml"
+      ],
+      "rule_ids": [
+        "4b8d0f2e-6c3a-4d9b-8e7f-1a2b3c4d5e66"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1218.010",
+      "technique_name": "Regsvr32"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_rundll32_suspicious.yml"
+      ],
+      "rule_ids": [
+        "5c9e1a3f-7d4b-4e0c-9f8a-2b3c4d5e6f77"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth"
+      ],
+      "technique_id": "T1218.011",
+      "technique_name": "Rundll32"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_webroot_permission_tamper.yml"
+      ],
+      "rule_ids": [
+        "2f8d4b0a-3c5e-4f7d-8a9b-1c2d3e4f5a42"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1222.002",
+      "technique_name": "Linux and Mac Permissions"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_shadow_copy_deletion.yml"
+      ],
+      "rule_ids": [
+        "8f3b4d6c-0a7e-4b3f-8c1d-5e6f7a8b9c00"
+      ],
+      "severities": [
+        "critical"
+      ],
+      "tactic": "impact",
+      "tactics": [
+        "impact"
+      ],
+      "technique_id": "T1490",
+      "technique_name": "Inhibit System Recovery"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_s3_bucket_acl_public.yml",
+        "cloud/aws_cloudtrail/aws_s3_bucket_policy_public.yml"
+      ],
+      "rule_ids": [
+        "4a1e7c3f-5b9d-4f0e-8c2a-7d8e9f0a1b21",
+        "5b2f8d4a-6c0e-4a1f-9d3b-8e9f0a1b2c32"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "collection",
+      "tactics": [
+        "collection"
+      ],
+      "technique_id": "T1530",
+      "technique_name": "Data from Cloud Storage"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_systemd_service_created.yml"
+      ],
+      "rule_ids": [
+        "4b0f6d2c-5e7a-4b9f-8c1d-3e4f5a6b7c64"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1543.002",
+      "technique_name": "Systemd Service"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_sc_create_service.yml"
+      ],
+      "rule_ids": [
+        "1b4a6f8c-3e5d-4a7b-8c9d-1e2f3a4b5c63"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1543.003",
+      "technique_name": "Windows Service"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation",
+        "windows:registry_set"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_reg_add_run_key.yml",
+        "windows/registry_set/reg_run_key_persistence.yml"
+      ],
+      "rule_ids": [
+        "0a3f5e7b-2d4c-4f6a-9b8c-0d1e2f3a4b52",
+        "7a0b2f4c-9e1d-4a3b-8c5d-7e8f9a0b1c29"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1547.001",
+      "technique_name": "Registry Run Keys / Startup Folder"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_kernel_module_load.yml"
+      ],
+      "rule_ids": [
+        "0d6b2f8e-1a3c-4d5b-8e7f-9a0b1c2d3e20"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "persistence",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "technique_id": "T1547.006",
+      "technique_name": "Kernel Modules and Extensions"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_setuid_bit_changed.yml"
+      ],
+      "rule_ids": [
+        "3c9a5e1d-4f6b-4c8a-9d0e-2f3a4b5c6d53"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "privilege-escalation",
+      "tactics": [
+        "privilege-escalation"
+      ],
+      "technique_id": "T1548.001",
+      "technique_name": "Setuid and Setgid"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_sudoers_modified.yml"
+      ],
+      "rule_ids": [
+        "5e1c7a3f-6b8d-4e0c-9f2a-4b5c6d7e8f75"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "privilege-escalation",
+      "tactics": [
+        "privilege-escalation"
+      ],
+      "technique_id": "T1548.003",
+      "technique_name": "Sudo and Sudo Caching"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_secretsmanager_get_secret_value.yml"
+      ],
+      "rule_ids": [
+        "8e5c1a7d-9f3b-4d4c-8a6e-1b2c3d4e5f65"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1552.001",
+      "technique_name": "Credentials In Files"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_mfa_device_deactivated.yml"
+      ],
+      "rule_ids": [
+        "0a7e3c9f-1b5d-4f6e-8c8a-3d4e5f6a7b87"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment",
+        "persistence",
+        "credential-access"
+      ],
+      "technique_id": "T1556.006",
+      "technique_name": "Multi-Factor Authentication"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "identity/windows_ad/ad_kerberoasting_rc4_tgs.yml"
+      ],
+      "rule_ids": [
+        "1a5e7c3f-8b2d-4e4a-9c6f-0d1e2f3a4b51"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1558.003",
+      "technique_name": "Kerberoasting"
+    },
+    {
+      "log_sources": [
+        "windows:security"
+      ],
+      "rule_files": [
+        "identity/windows_ad/ad_asrep_roasting.yml"
+      ],
+      "rule_ids": [
+        "2b6f8d4a-9c3e-4f5b-8d7a-1e2f3a4b5c62"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "credential-access",
+      "tactics": [
+        "credential-access"
+      ],
+      "technique_id": "T1558.004",
+      "technique_name": "AS-REP Roasting"
+    },
+    {
+      "log_sources": [
+        "zeek:http"
+      ],
+      "rule_files": [
+        "network/zeek/net_http_nonstandard_port.yml"
+      ],
+      "rule_ids": [
+        "2c8e0a4f-9b3d-4e6c-9a0f-1c2d3e4f5a74"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port"
+    },
+    {
+      "log_sources": [
+        "zeek:ssl"
+      ],
+      "rule_files": [
+        "network/zeek/net_tls_legacy_version.yml"
+      ],
+      "rule_ids": [
+        "5f1b3d7c-2e6a-4b9f-8d3c-4f5a6b7c8d07"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1573",
+      "technique_name": "Encrypted Channel"
+    },
+    {
+      "log_sources": [
+        "zeek:ssl"
+      ],
+      "rule_files": [
+        "network/zeek/net_self_signed_tls_certificate.yml"
+      ],
+      "rule_ids": [
+        "2d8b4f0c-3e5a-4c7b-9d9e-1a2b3c4d5e67"
+      ],
+      "severities": [
+        "low"
+      ],
+      "tactic": "command-and-control",
+      "tactics": [
+        "command-and-control"
+      ],
+      "technique_id": "T1573.002",
+      "technique_name": "Asymmetric Cryptography"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_ld_preload_modified.yml"
+      ],
+      "rule_ids": [
+        "5c1a7e3d-6f8b-4c0a-9d2e-4f5a6b7c8d75"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "stealth",
+      "tactics": [
+        "stealth",
+        "execution"
+      ],
+      "technique_id": "T1574.006",
+      "technique_name": "Dynamic Linker Hijacking"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_ec2_run_instances_public_ip.yml"
+      ],
+      "rule_ids": [
+        "9f6d2b8e-0a4c-4e5d-9b7f-2c3d4e5f6a76"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1578.002",
+      "technique_name": "Create Cloud Instance"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation",
+        "windows:registry_set"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_defender_preference_tamper.yml",
+        "windows/registry_set/reg_defender_tamper_registry.yml"
+      ],
+      "rule_ids": [
+        "6a9f1e3b-8d0c-4f2a-9b4c-6d7e8f9a0b18",
+        "8b1c3a5d-0f2e-4b4c-9d6e-8f9a0b1c2d30"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685",
+      "technique_name": "Disable or Modify Tools"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_audit_policy_tampering.yml",
+        "windows/process_creation/proc_logman_clear_or_delete.yml"
+      ],
+      "rule_ids": [
+        "4e7d9c1f-6b8a-4d0e-9f2a-4b5c6d7e8f96",
+        "4f9b0d2c-6a3e-4b9f-9c7d-1e2f3a4b5c66"
+      ],
+      "severities": [
+        "high",
+        "medium"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685.001",
+      "technique_name": "Disable or Modify Windows Event Log"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_cloudtrail_logging_stopped.yml",
+        "cloud/aws_cloudtrail/aws_cloudtrail_trail_deleted.yml"
+      ],
+      "rule_ids": [
+        "2e9c5a1d-3f7b-4d8c-8a0e-5b6c7d8e9f09",
+        "3f0d6b2e-4a8c-4e9d-9b1f-6c7d8e9f0a10"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685.002",
+      "technique_name": "Disable or Modify Cloud Log"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_audit_log_tampering.yml"
+      ],
+      "rule_ids": [
+        "7a3e9c5b-8d0f-4a2e-9b4c-6d7e8f9a0b97"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685.004",
+      "technique_name": "Disable or Modify Linux Audit System Log"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation",
+        "windows:security"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_wevtutil_log_clear.yml",
+        "windows/security/sec_log_cleared.yml"
+      ],
+      "rule_ids": [
+        "3d6c8b0e-5a7f-4c9d-8e1f-3a4b5c6d7e85",
+        "5a0c1e3d-7b4f-4c0a-8d8e-2f3a4b5c6d77"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685.005",
+      "technique_name": "Clear Windows Event Logs"
+    },
+    {
+      "log_sources": [
+        "linux:auditd"
+      ],
+      "rule_files": [
+        "linux/auditd/linux_audit_log_tampering.yml"
+      ],
+      "rule_ids": [
+        "7a3e9c5b-8d0f-4a2e-9b4c-6d7e8f9a0b97"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1685.006",
+      "technique_name": "Clear Linux or Mac System Logs"
+    },
+    {
+      "log_sources": [
+        "aws:cloudtrail"
+      ],
+      "rule_files": [
+        "cloud/aws_cloudtrail/aws_security_group_opened_internet.yml"
+      ],
+      "rule_ids": [
+        "6c3a9e5b-7d1f-4b2a-8e4c-9f0a1b2c3d43"
+      ],
+      "severities": [
+        "medium"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1686.001",
+      "technique_name": "Cloud Firewall"
+    },
+    {
+      "log_sources": [
+        "windows:process_creation"
+      ],
+      "rule_files": [
+        "windows/process_creation/proc_netsh_firewall_disable.yml"
+      ],
+      "rule_ids": [
+        "2c5b7a9d-4f6e-4b8c-9d0e-2f3a4b5c6d74"
+      ],
+      "severities": [
+        "high"
+      ],
+      "tactic": "defense-impairment",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "technique_id": "T1686.003",
+      "technique_name": "Windows Host Firewall"
+    }
+  ],
+  "rule_count": 84,
+  "rule_techniques": {
+    "cloud/aws_cloudtrail/aws_access_key_created.yml": [
+      "T1098.001"
+    ],
+    "cloud/aws_cloudtrail/aws_admin_policy_attached.yml": [
+      "T1098"
+    ],
+    "cloud/aws_cloudtrail/aws_cloudtrail_logging_stopped.yml": [
+      "T1685.002"
+    ],
+    "cloud/aws_cloudtrail/aws_cloudtrail_trail_deleted.yml": [
+      "T1685.002"
+    ],
+    "cloud/aws_cloudtrail/aws_console_login_without_mfa.yml": [
+      "T1078.004"
+    ],
+    "cloud/aws_cloudtrail/aws_ec2_run_instances_public_ip.yml": [
+      "T1578.002"
+    ],
+    "cloud/aws_cloudtrail/aws_iam_policy_version_created.yml": [
+      "T1098"
+    ],
+    "cloud/aws_cloudtrail/aws_iam_user_created.yml": [
+      "T1136.003"
+    ],
+    "cloud/aws_cloudtrail/aws_mfa_device_deactivated.yml": [
+      "T1556.006"
+    ],
+    "cloud/aws_cloudtrail/aws_root_account_activity.yml": [
+      "T1078.004"
+    ],
+    "cloud/aws_cloudtrail/aws_s3_bucket_acl_public.yml": [
+      "T1530"
+    ],
+    "cloud/aws_cloudtrail/aws_s3_bucket_policy_public.yml": [
+      "T1530"
+    ],
+    "cloud/aws_cloudtrail/aws_secretsmanager_get_secret_value.yml": [
+      "T1552.001"
+    ],
+    "cloud/aws_cloudtrail/aws_security_group_opened_internet.yml": [
+      "T1686.001"
+    ],
+    "cloud/aws_cloudtrail/aws_ssm_send_command.yml": [
+      "T1059"
+    ],
+    "identity/windows_ad/ad_asrep_roasting.yml": [
+      "T1558.004"
+    ],
+    "identity/windows_ad/ad_dcsync_replication.yml": [
+      "T1003.006"
+    ],
+    "identity/windows_ad/ad_directory_object_modified.yml": [
+      "T1098"
+    ],
+    "identity/windows_ad/ad_explicit_credentials_remote.yml": [
+      "T1078"
+    ],
+    "identity/windows_ad/ad_kerberoasting_rc4_tgs.yml": [
+      "T1558.003"
+    ],
+    "identity/windows_ad/ad_password_never_expires.yml": [
+      "T1098"
+    ],
+    "identity/windows_ad/ad_password_spray_failures.yml": [
+      "T1110.003"
+    ],
+    "identity/windows_ad/ad_privileged_group_member_added.yml": [
+      "T1098"
+    ],
+    "linux/auditd/linux_audit_log_tampering.yml": [
+      "T1685.004",
+      "T1685.006"
+    ],
+    "linux/auditd/linux_authorized_keys_injected.yml": [
+      "T1098.004"
+    ],
+    "linux/auditd/linux_base64_decode_to_shell.yml": [
+      "T1140"
+    ],
+    "linux/auditd/linux_bash_dev_tcp_reverse_shell.yml": [
+      "T1059.004"
+    ],
+    "linux/auditd/linux_crontab_modified.yml": [
+      "T1053.003"
+    ],
+    "linux/auditd/linux_curl_wget_piped_to_shell.yml": [
+      "T1105"
+    ],
+    "linux/auditd/linux_download_to_tmp.yml": [
+      "T1105"
+    ],
+    "linux/auditd/linux_history_cleared.yml": [
+      "T1070.003"
+    ],
+    "linux/auditd/linux_history_file_deleted.yml": [
+      "T1070.003"
+    ],
+    "linux/auditd/linux_kernel_module_load.yml": [
+      "T1547.006"
+    ],
+    "linux/auditd/linux_ld_preload_modified.yml": [
+      "T1574.006"
+    ],
+    "linux/auditd/linux_local_user_created_modified.yml": [
+      "T1136.001"
+    ],
+    "linux/auditd/linux_netcat_reverse_shell.yml": [
+      "T1059.004"
+    ],
+    "linux/auditd/linux_passwd_file_modified.yml": [
+      "T1136.001"
+    ],
+    "linux/auditd/linux_ptrace_memory_dump.yml": [
+      "T1055.008"
+    ],
+    "linux/auditd/linux_setuid_bit_changed.yml": [
+      "T1548.001"
+    ],
+    "linux/auditd/linux_sshd_config_modified.yml": [
+      "T1098"
+    ],
+    "linux/auditd/linux_sudoers_modified.yml": [
+      "T1548.003"
+    ],
+    "linux/auditd/linux_systemd_service_created.yml": [
+      "T1543.002"
+    ],
+    "linux/auditd/linux_webroot_permission_tamper.yml": [
+      "T1222.002"
+    ],
+    "network/zeek/net_dns_long_subdomain_query.yml": [
+      "T1071.004"
+    ],
+    "network/zeek/net_dns_nxdomain_entropy.yml": [
+      "T1071.004"
+    ],
+    "network/zeek/net_dns_rare_tld_lookup.yml": [
+      "T1071.004"
+    ],
+    "network/zeek/net_dns_txt_record_burst.yml": [
+      "T1048"
+    ],
+    "network/zeek/net_http_executable_download.yml": [
+      "T1105"
+    ],
+    "network/zeek/net_http_nonstandard_port.yml": [
+      "T1571"
+    ],
+    "network/zeek/net_http_suspicious_user_agent.yml": [
+      "T1071.001"
+    ],
+    "network/zeek/net_icmp_large_payload.yml": [
+      "T1048"
+    ],
+    "network/zeek/net_large_outbound_http_post.yml": [
+      "T1048"
+    ],
+    "network/zeek/net_long_low_volume_connection.yml": [
+      "T1071.001"
+    ],
+    "network/zeek/net_outbound_port_scan.yml": [
+      "T1046"
+    ],
+    "network/zeek/net_outbound_smb_external.yml": [
+      "T1021.002"
+    ],
+    "network/zeek/net_self_signed_tls_certificate.yml": [
+      "T1573.002"
+    ],
+    "network/zeek/net_ssh_nonstandard_port_outbound.yml": [
+      "T1021.004"
+    ],
+    "network/zeek/net_tls_legacy_version.yml": [
+      "T1573"
+    ],
+    "windows/process_access/lsass_memory_access.yml": [
+      "T1003.001"
+    ],
+    "windows/process_creation/proc_audit_policy_tampering.yml": [
+      "T1685.001"
+    ],
+    "windows/process_creation/proc_bitsadmin_transfer.yml": [
+      "T1197"
+    ],
+    "windows/process_creation/proc_certutil_download.yml": [
+      "T1105"
+    ],
+    "windows/process_creation/proc_defender_preference_tamper.yml": [
+      "T1685"
+    ],
+    "windows/process_creation/proc_logman_clear_or_delete.yml": [
+      "T1685.001"
+    ],
+    "windows/process_creation/proc_mshta_remote_hta.yml": [
+      "T1218.005"
+    ],
+    "windows/process_creation/proc_msiexec_remote_msi.yml": [
+      "T1218.007"
+    ],
+    "windows/process_creation/proc_net_user_added.yml": [
+      "T1136.001"
+    ],
+    "windows/process_creation/proc_netsh_firewall_disable.yml": [
+      "T1686.003"
+    ],
+    "windows/process_creation/proc_office_spawns_shell.yml": [
+      "T1204.002"
+    ],
+    "windows/process_creation/proc_powershell_encoded_command.yml": [
+      "T1059.001"
+    ],
+    "windows/process_creation/proc_reg_add_run_key.yml": [
+      "T1547.001"
+    ],
+    "windows/process_creation/proc_regsvr32_squiblydoo.yml": [
+      "T1218.010"
+    ],
+    "windows/process_creation/proc_rundll32_suspicious.yml": [
+      "T1218.011"
+    ],
+    "windows/process_creation/proc_sc_create_service.yml": [
+      "T1543.003"
+    ],
+    "windows/process_creation/proc_schtasks_create.yml": [
+      "T1053.005"
+    ],
+    "windows/process_creation/proc_shadow_copy_deletion.yml": [
+      "T1490"
+    ],
+    "windows/process_creation/proc_wevtutil_log_clear.yml": [
+      "T1685.005"
+    ],
+    "windows/process_creation/proc_wmic_process_call_create.yml": [
+      "T1047"
+    ],
+    "windows/registry_set/reg_defender_tamper_registry.yml": [
+      "T1685"
+    ],
+    "windows/registry_set/reg_run_key_persistence.yml": [
+      "T1547.001"
+    ],
+    "windows/security/sec_bruteforce_failed_logon.yml": [
+      "T1110.001"
+    ],
+    "windows/security/sec_log_cleared.yml": [
+      "T1685.005"
+    ],
+    "windows/security/sec_new_local_user.yml": [
+      "T1136.001"
+    ],
+    "windows/security/sec_scheduled_task_created.yml": [
+      "T1053.005"
+    ]
+  },
+  "tactics": [
+    {
+      "rule_count": 2,
+      "tactic": "collection",
+      "technique_count": 1
+    },
+    {
+      "rule_count": 12,
+      "tactic": "command-and-control",
+      "technique_count": 6
+    },
+    {
+      "rule_count": 8,
+      "tactic": "credential-access",
+      "technique_count": 8
+    },
+    {
+      "rule_count": 14,
+      "tactic": "defense-impairment",
+      "technique_count": 11
+    },
+    {
+      "rule_count": 1,
+      "tactic": "discovery",
+      "technique_count": 1
+    },
+    {
+      "rule_count": 11,
+      "tactic": "execution",
+      "technique_count": 9
+    },
+    {
+      "rule_count": 3,
+      "tactic": "exfiltration",
+      "technique_count": 1
+    },
+    {
+      "rule_count": 1,
+      "tactic": "impact",
+      "technique_count": 1
+    },
+    {
+      "rule_count": 3,
+      "tactic": "initial-access",
+      "technique_count": 2
+    },
+    {
+      "rule_count": 2,
+      "tactic": "lateral-movement",
+      "technique_count": 2
+    },
+    {
+      "rule_count": 26,
+      "tactic": "persistence",
+      "technique_count": 15
+    },
+    {
+      "rule_count": 22,
+      "tactic": "privilege-escalation",
+      "technique_count": 14
+    },
+    {
+      "rule_count": 13,
+      "tactic": "stealth",
+      "technique_count": 11
+    }
+  ],
+  "techniques_covered": 59,
+  "uncovered_focus": [
+    {
+      "name": "Remote Desktop Protocol",
+      "reason": "RDP logons (4624 LogonType 10) are not in the collected log sources; remote-service rules cover SMB and SSH only.",
+      "technique_id": "T1021.001"
+    },
+    {
+      "name": "Masquerading",
+      "reason": "Masquerading requires file hash/signature or path-reputation comparison; out of scope for log-only v1 rules.",
+      "technique_id": "T1036"
+    },
+    {
+      "name": "Process Injection",
+      "reason": "Process injection needs memory/ETW telemetry; process_access only covers LSASS access (T1003.001).",
+      "technique_id": "T1055"
+    },
+    {
+      "name": "Windows Command Shell",
+      "reason": "cmd.exe is generic and noisy on its own; no child-process telemetry to distinguish interactive use from exploitation.",
+      "technique_id": "T1059.003"
+    },
+    {
+      "name": "Data Encrypted for Impact",
+      "reason": "No file-modification or entropy telemetry (Sysmon file events are not ingested); encryption behaviour is not detected.",
+      "technique_id": "T1486"
+    },
+    {
+      "name": "Event Triggered Execution",
+      "reason": "Event-triggered execution (WMI subscriptions, accessibility features) needs baseline knowledge and telemetry not collected here.",
+      "technique_id": "T1546"
+    },
+    {
+      "name": "Pass the Hash",
+      "reason": "Pass-the-Hash needs 4624 NTLM logon correlation with source host and prior failure context; correlation is v2.",
+      "technique_id": "T1550.002"
+    },
+    {
+      "name": "Phishing",
+      "reason": "Phishing requires email gateway or attachment telemetry; not part of the collected log sources.",
+      "technique_id": "T1566"
+    }
+  ]
+}
