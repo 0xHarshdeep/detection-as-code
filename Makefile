@@ -26,7 +26,7 @@ coverage:
 	$(PY) scripts/build_coverage.py --rules $(RULES) --out reports/coverage.json --md reports/coverage.md
 	$(PY) scripts/build_metrics.py --rules $(RULES) --fixtures $(FIXTURES) --build build --out reports/metrics.md
 
-all: validate convert test coverage
+all: validate convert coverage test
 
 clean:
 	rm -rf build/splunk build/sentinel build/elastic .pytest_cache

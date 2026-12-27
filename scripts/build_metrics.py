@@ -186,7 +186,10 @@ def main(argv=None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_metrics(data), encoding="utf-8")
     print(f"Metrics written to {out}")
-    return 0 if data["dettest"]["passed"] else 1
+    if not data["dettest"]["passed"]:
+        print("dettest failed; see `python -m dettest rules/ tests/fixtures/`", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
