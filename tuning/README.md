@@ -11,8 +11,8 @@ that closed entries reference an existing negative fixture, and that the YAML pa
 
 | ID | Rule | False positive | Root cause | Fix | Commit |
 |----|------|----------------|------------|-----|--------|
-| fp-0001 | certutil download | `-verifystatus` CRL check | benign admin tool | filter on `-verifystatus` | ad54d78 |
-| fp-0002 | PowerShell encoded command | SCCM/Intune agent encoded script | management tooling | filter parent+SYSTEM, user-launched still alerts | ad54d78 |
-| fp-0003 | Zeek DNS long subdomain | long CDN hostname | benign infrastructure | filter known CDN suffix | ad54d78 |
+| fp-0001 | certutil download | `-verifystatus` CRL check | benign admin tool | filter on `-verifystatus` | c712fe3 |
+| fp-0002 | PowerShell encoded command | SCCM/Intune agent encoded script | management tooling | filter parent+SYSTEM, user-launched still alerts | c712fe3 |
+| fp-0003 | Zeek DNS long subdomain | long CDN hostname | benign infrastructure | filter known CDN suffix | c712fe3 |
 | fp-0004 | AWS console login without MFA | break-glass root login | expected environment | accepted risk (root should not be MFA-less in prod) | n/a |
 | fp-0005 | AWS Secrets Manager retrieval | app startup secret fetch | expected application | threshold documented in the rule, no narrowing | n/a |

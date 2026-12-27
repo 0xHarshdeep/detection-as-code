@@ -12,7 +12,7 @@ entries:
     tuning_action: >
       Added filter_verifystatus (CommandLine contains -verifystatus) and a negative
       fixture for the CRL check command.
-    change: "commit ad54d78"
+    change: "commit c712fe3"
     negative_fixture_added: tests/fixtures/proc_certutil_download/negative.jsonl
     status: closed
     reviewer: self
@@ -29,7 +29,7 @@ entries:
       Added narrow filter_mgmt for ParentImage CcmExec.exe or
       IntuneManagementExtension.exe AND User NT AUTHORITY\SYSTEM, plus a negative
       fixture. User-launched encoded PowerShell still alerts.
-    change: "commit ad54d78"
+    change: "commit c712fe3"
     negative_fixture_added: tests/fixtures/proc_powershell_encoded_command/negative.jsonl
     status: closed
     reviewer: self
@@ -45,7 +45,7 @@ entries:
     tuning_action: >
       Added filter_known_cdn (query ends with .cdn.example-provider.com) and a negative
       fixture; kept the length heuristic for all other domains.
-    change: "commit ad54d78"
+    change: "commit c712fe3"
     negative_fixture_added: tests/fixtures/net_dns_long_subdomain_query/negative.jsonl
     status: closed
     reviewer: self
